@@ -49,7 +49,8 @@ enum WidgetDoseStatus: String, Codable {
 struct TodayWidgetSnapshot: Codable {
     var generatedAt: Date
     var showMedicationNames: Bool
-    /// Already ordered for display: overdue first, then upcoming-today. Capped by the writer.
+    /// Today's doses (overdue first, then upcoming-today), then the next two days' open
+    /// doses, then the next dose of each medication after that. Capped by the writer.
     var items: [WidgetDoseItem]
     /// The routine windows as parts of the day, for "Home: Night" away from home.
     /// Optional so older snapshots decode (nil = the default windows).
@@ -76,6 +77,52 @@ struct TodayWidgetSnapshot: Codable {
             }
             return true
         }
+    }
+
+    /// What the widget shows at `date`, in three parts (decided 2026-11-02: the widget always
+    /// shows what's coming, "Today, Tomorrow, Upcoming", not just "All done today").
+    struct Sections {
+        /// `items(relevantAt:)`: today's open doses and earlier misses still standing.
+        var today: [WidgetDoseItem]
+        /// Tomorrow's open doses, soonest first.
+        var tomorrow: [WidgetDoseItem]
+        /// After tomorrow: the next dose of each medication with nothing today or tomorrow
+        /// (the weekly shot on Friday), soonest first.
+        var upcoming: [WidgetDoseItem]
+
+        var isEmpty: Bool { today.isEmpty && tomorrow.isEmpty && upcoming.isEmpty }
+
+        /// How many rows each part gets when only `rows` fit, for `available` rows per part
+        /// (Today, Tomorrow, Upcoming): every part with something in it gets one, in order,
+        /// then the rest fill in that order.
+        static func rowCounts(available: [Int], rows: Int) -> [Int] {
+            var counts = available.map { _ in 0 }
+            var left = rows
+            for index in available.indices where available[index] > 0 && left > 0 {
+                counts[index] = 1
+                left -= 1
+            }
+            for index in available.indices where left > 0 {
+                let extra = min(max(0, available[index] - counts[index]), left)
+                counts[index] += extra
+                left -= extra
+            }
+            return counts
+        }
+    }
+
+    func sections(at date: Date, calendar: Calendar = .current) -> Sections {
+        let today = items(relevantAt: date, calendar: calendar)
+        let startOfTomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: date)) ?? date
+        let endOfTomorrow = calendar.date(byAdding: .day, value: 1, to: startOfTomorrow) ?? startOfTomorrow
+        let later = items
+            .filter { $0.scheduledAt >= startOfTomorrow && !$0.resolvedStatus(now: date).isResolved }
+            .sorted { $0.scheduledAt < $1.scheduledAt }
+        let tomorrow = later.filter { $0.scheduledAt < endOfTomorrow }
+
+        var shown = Set((today + tomorrow).map(\.medicationKey))
+        let upcoming = later.filter { $0.scheduledAt >= endOfTomorrow && shown.insert($0.medicationKey).inserted }
+        return Sections(today: today, tomorrow: tomorrow, upcoming: upcoming)
     }
 }
 
@@ -115,6 +162,51 @@ struct WidgetDoseItem: Codable, Identifiable {
     var clockTimeZoneIdentifier: String? = nil
 
     var id: String { occurrenceKey }
+
+    /// The medication, or the dose itself for a snapshot from before `medicationID`.
+    var medicationKey: String { medicationID ?? occurrenceKey }
+
+    /// Whole days from `date`'s day to the dose's day, on `calendar`.
+    func daysAway(from date: Date, calendar: Calendar = .current) -> Int {
+        calendar.dateComponents(
+            [.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: scheduledAt)
+        ).day ?? 0
+    }
+
+    /// The dose's day seen from `date`: "Tomorrow", a weekday within the week ("Friday"),
+    /// else a date ("Nov 20"); nil for today or earlier.
+    func dayText(relativeTo date: Date, calendar: Calendar = .current) -> String? {
+        let days = daysAway(from: date, calendar: calendar)
+        guard days > 0 else { return nil }
+        if days == 1 { return String(localized: "Tomorrow", comment: "Widget: a dose's day, the day after today") }
+        var style = days < 7
+            ? Date.FormatStyle().weekday(.wide)
+            : Date.FormatStyle().month(.abbreviated).day()
+        style.calendar = calendar
+        style.timeZone = calendar.timeZone
+        return scheduledAt.formatted(style)
+    }
+
+    /// "in 4 days" for a dose two or more days after `date`'s day; nil sooner.
+    func inDaysText(relativeTo date: Date, calendar: Calendar = .current) -> String? {
+        let days = daysAway(from: date, calendar: calendar)
+        guard days > 1 else { return nil }
+        return String(localized: "in \(days) days", comment: "Widget: how far away an upcoming dose is")
+    }
+
+    /// When on its day a later dose falls: its slot ("Evening", "Morning (Paris)") or its
+    /// time ("8:00 AM", "8:00 AM home · 2:00 PM here"). A deadline days away read like
+    /// one ("Fri · by 11:30 PM").
+    func slotOrTimeText(localTimeZone: TimeZone = .current, dayParts: DayParts = .standard) -> String {
+        if let slot = slotLabel(localTimeZone: localTimeZone, dayParts: dayParts) {
+            return slot.title
+        }
+        let times = ZonedTimeFormatter(
+            home: homeTimeZoneIdentifier.flatMap(TimeZone.init(identifier:)),
+            local: localTimeZone
+        )
+        return times.time(scheduledAt)
+    }
 
     /// `windowEnd` plus the snooze offset — when the dose turns overdue.
     var deadline: Date {

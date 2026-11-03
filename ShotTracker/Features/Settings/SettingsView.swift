@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openURL) private var openURL
     @State private var preferencesStore = AppPreferencesStore.shared
+    @Query(filter: #Predicate<Medication> { $0.isActive }) private var activeMedications: [Medication]
 
     private let editableSlots: [TimingAnchorKind] = [
         .morning,
@@ -94,10 +95,16 @@ struct SettingsView: View {
                         get: { preferencesStore.preferences.showMedicationNamesInWidget },
                         set: { preferencesStore.preferences.showMedicationNamesInWidget = $0 }
                     ))
+                    NavigationLink {
+                        WidgetMedicationsView()
+                    } label: {
+                        LabeledContent("Medications on the widget", value: widgetMedicationsSummary)
+                    }
+                    .accessibilityIdentifier(AccessibilityID.widgetMedicationsRow)
                 } header: {
                     Text("Home Screen Widget")
                 } footer: {
-                    Text("When off, the widget hides medication names — it shows only times, counts, and status, so nothing sensitive appears on your home screen.")
+                    Text("When names are off, the widget shows only times, counts, and status, so nothing sensitive appears on your home screen. Medications left off the widget keep their reminders.")
                 }
 
                 // Atelier's appearance controls, bound to the preferences the root installed (and handed to the widget).
@@ -131,6 +138,14 @@ struct SettingsView: View {
                 dependencies.preferencesChanged(context: modelContext)
             }
         }
+    }
+
+    /// "All", "2 of 5" or "None".
+    private var widgetMedicationsSummary: String {
+        let shown = activeMedications.filter(\.isShownOnWidget).count
+        if shown == activeMedications.count { return String(localized: "All", comment: "Settings: every medication is on the widget") }
+        if shown == 0 { return String(localized: "None", comment: "Settings: no medication is on the widget") }
+        return String(localized: "\(shown) of \(activeMedications.count)", comment: "Settings: how many medications are on the widget")
     }
 
     /// Whether reminders can actually arrive. A denied permission used to be invisible:

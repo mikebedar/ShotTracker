@@ -9,7 +9,26 @@ struct TodayWidget: Widget {
             TodayWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("Today's Doses")
-        .description("See your overdue and upcoming medication doses for today.")
+        .description("See today's doses, tomorrow's, and what's coming up.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
+}
+
+#Preview("Small", as: .systemSmall) {
+    TodayWidget()
+} timeline: {
+    TodayEntry(date: .now, snapshot: .placeholder)
+    TodayEntry(date: .now.addingTimeInterval(8 * 3600), snapshot: .placeholder)
+}
+
+#Preview("Medium", as: .systemMedium) {
+    TodayWidget()
+} timeline: {
+    TodayEntry(date: .now, snapshot: .placeholder)
+}
+
+#Preview("Large", as: .systemLarge) {
+    TodayWidget()
+} timeline: {
+    TodayEntry(date: .now, snapshot: .placeholder)
 }

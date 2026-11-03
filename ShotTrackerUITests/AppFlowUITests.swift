@@ -190,6 +190,29 @@ final class AppFlowUITests: XCTestCase {
     }
 
     @MainActor
+    func testWidgetMedicationsCanBeSwitchedOff() throws {
+        let app = XCUIApplication.launchedForTesting(seedDemoData: true)
+        app.tab("tab.settings").tap()
+        let row = app.descendants(matching: .any)["row.widgetMedications"]
+        for _ in 0..<6 where !(row.exists && row.isHittable) { app.swipeUp() }
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.hasSuffix("All"), "Every medication starts on the widget: \(row.label)")
+        row.tap()
+
+        let toggles = app.switches.matching(NSPredicate(format: "identifier BEGINSWITH 'toggle.widgetMedication.'"))
+        XCTAssertTrue(toggles.firstMatch.waitForExistence(timeout: 5))
+        let count = toggles.count
+        XCTAssertGreaterThan(count, 1)
+        XCTAssertEqual(toggles.firstMatch.value as? String, "1")
+        toggles.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
+        XCTAssertEqual(toggles.firstMatch.value as? String, "0")
+
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.label.hasSuffix("\(count - 1) of \(count)"), row.label)
+    }
+
+    @MainActor
     func testPhasedScheduleCanBeCreated() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()

@@ -573,6 +573,9 @@ final class Medication {
     /// RxCUI lives in `normalizedMedicationCode`, but that alone isn't display-friendly.
     var selectedStrengthAndForm: String?
     var drugLabelInfo: DrugLabelInfo?
+    /// Whether the home-screen widget features this medication (Settings → Medications
+    /// on the Widget). nil = on, so every medication from before the setting shows.
+    var showOnWidget: Bool?
 
     @Relationship(deleteRule: .cascade, inverse: \MedicationRegimen.medication)
     var regimens: [MedicationRegimen]
@@ -648,6 +651,11 @@ final class Medication {
     var avatarHue: Double {
         let bytes = id.uuid
         return Double((Int(bytes.0) << 8 | Int(bytes.1)) % 360)
+    }
+
+    var isShownOnWidget: Bool {
+        get { showOnWidget ?? true }
+        set { showOnWidget = newValue }
     }
 
     var isTrackingSupply: Bool {

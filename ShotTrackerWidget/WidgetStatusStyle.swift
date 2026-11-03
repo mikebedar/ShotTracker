@@ -48,19 +48,43 @@ enum WidgetStatusStyle {
 struct ResolvedWidgetItem: Identifiable {
     let item: WidgetDoseItem
     let status: WidgetDoseStatus
+    /// "Tomorrow", "Friday", "Nov 20" for a dose after today; nil today.
+    var dayText: String? = nil
+    /// "in 4 days" from the day after tomorrow on.
+    var inDaysText: String? = nil
     var id: String { item.occurrenceKey }
 }
 
+/// Today (overdue first), Tomorrow and Upcoming, resolved at the entry's date.
+struct ResolvedWidgetSections {
+    var today: [ResolvedWidgetItem]
+    var tomorrow: [ResolvedWidgetItem]
+    var upcoming: [ResolvedWidgetItem]
+
+    var isEmpty: Bool { today.isEmpty && tomorrow.isEmpty && upcoming.isEmpty }
+    /// The first dose after today, for the small widget once today is done.
+    var next: ResolvedWidgetItem? { tomorrow.first ?? upcoming.first }
+    var total: Int { today.count + tomorrow.count + upcoming.count }
+}
+
 extension TodayWidgetSnapshot {
-    /// Items resolved at `date` and re-sorted overdue-first (the writer's order can drift as
+    /// Sections resolved at `date`, Today re-sorted overdue-first (the writer's order can drift as
     /// time advances and an upcoming dose becomes due/overdue).
-    func resolvedItems(at date: Date) -> [ResolvedWidgetItem] {
-        items(relevantAt: date)
-            .map { ResolvedWidgetItem(item: $0, status: $0.resolvedStatus(now: date)) }
-            .sorted { a, b in
-                let pa = WidgetStatusStyle.priority(a.status)
-                let pb = WidgetStatusStyle.priority(b.status)
-                return pa != pb ? pa < pb : a.item.scheduledAt < b.item.scheduledAt
+    func resolvedSections(at date: Date) -> ResolvedWidgetSections {
+        let sections = sections(at: date)
+        func resolve(_ items: [WidgetDoseItem]) -> [ResolvedWidgetItem] {
+            items.map {
+                ResolvedWidgetItem(
+                    item: $0, status: $0.resolvedStatus(now: date),
+                    dayText: $0.dayText(relativeTo: date), inDaysText: $0.inDaysText(relativeTo: date)
+                )
             }
+        }
+        let today = resolve(sections.today).sorted { a, b in
+            let pa = WidgetStatusStyle.priority(a.status)
+            let pb = WidgetStatusStyle.priority(b.status)
+            return pa != pb ? pa < pb : a.item.scheduledAt < b.item.scheduledAt
+        }
+        return ResolvedWidgetSections(today: today, tomorrow: resolve(sections.tomorrow), upcoming: resolve(sections.upcoming))
     }
 }

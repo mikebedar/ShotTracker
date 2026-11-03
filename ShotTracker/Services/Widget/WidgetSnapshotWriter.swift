@@ -4,7 +4,8 @@ import WidgetKit
 
 /// Writes the App Group snapshot the home-screen widget renders from. The widget runs in a
 /// separate process and can't read the SwiftData store, so the app publishes a small
-/// Codable projection of today's doses (overdue first, then upcoming-today) whenever
+/// Codable projection of today's doses (overdue first, then upcoming-today), the next two
+/// days' and each medication's next dose after that whenever
 /// schedules or dose state change, then asks WidgetKit to reload.
 @MainActor
 enum WidgetSnapshotWriter {
@@ -51,19 +52,32 @@ enum WidgetSnapshotWriter {
             + buckets.laterToday
             + buckets.tonight
 
-        // Tomorrow's doses ride along so the widget is right after midnight even if the
-        // app isn't opened (it used to show yesterday's leftovers, then nothing, until
-        // the next launch). The widget only shows an item once its day has come.
+        // The next two days' doses ride along: the widget's Tomorrow, and after midnight
+        // (without the app being opened) its new Today and Tomorrow. Then the next dose of
+        // each medication with nothing in those two days, for Upcoming (the weekly shot).
         let calendar = Calendar.current
         let startOfTomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
-        let endOfTomorrow = calendar.date(byAdding: .day, value: 1, to: startOfTomorrow) ?? startOfTomorrow
-        let tomorrow = doses.filter {
-            $0.scheduledAt >= startOfTomorrow && $0.scheduledAt < endOfTomorrow
+        let endOfLookahead = calendar.date(byAdding: .day, value: 2, to: startOfTomorrow) ?? startOfTomorrow
+        let later = doses.filter {
+            $0.scheduledAt >= startOfTomorrow
                 && $0.medication?.isActive != false
                 && $0.completedAt == nil && $0.lastAction != .skipped
         }
 
-        let items = ordered.prefix(itemLimit).map(makeItem) + tomorrow.prefix(itemLimit).map(makeItem)
+        var perDay: [Date: Int] = [:]
+        var lookahead: [ScheduledDose] = []
+        for dose in later where dose.scheduledAt < endOfLookahead {
+            let day = calendar.startOfDay(for: dose.scheduledAt)
+            guard perDay[day, default: 0] < itemLimit else { continue }
+            perDay[day, default: 0] += 1
+            lookahead.append(dose)
+        }
+        var shown = Set(lookahead.map(medicationKey))
+        let upcoming = later
+            .filter { $0.scheduledAt >= endOfLookahead && shown.insert(medicationKey($0)).inserted }
+            .prefix(itemLimit)
+
+        let items = ordered.prefix(itemLimit).map(makeItem) + lookahead.map(makeItem) + upcoming.map(makeItem)
 
         return TodayWidgetSnapshot(
             generatedAt: now,
@@ -73,10 +87,17 @@ enum WidgetSnapshotWriter {
         )
     }
 
+    /// Every dose of a medication the widget features (all of them unless switched off in
+    /// Settings → Medications on the Widget).
     private static func fetchDoses(context: ModelContext) -> [ScheduledDose] {
         var descriptor = FetchDescriptor<ScheduledDose>(sortBy: [SortDescriptor(\ScheduledDose.scheduledAt)])
         descriptor.includePendingChanges = true
-        return (try? context.fetch(descriptor)) ?? []
+        return ((try? context.fetch(descriptor)) ?? []).filter { $0.medication?.isShownOnWidget != false }
+    }
+
+    /// `WidgetDoseItem.medicationKey` for a dose.
+    private static func medicationKey(_ dose: ScheduledDose) -> String {
+        dose.medication?.id.uuidString ?? dose.occurrenceKey
     }
 
     static func makeItem(_ dose: ScheduledDose) -> WidgetDoseItem {

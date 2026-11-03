@@ -24,22 +24,23 @@ struct TodayWidgetProvider: TimelineProvider {
         let now = Date()
         let calendar = Calendar.current
         let startOfTomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now.addingTimeInterval(3600)
-        let endOfTomorrow = calendar.date(byAdding: .day, value: 1, to: startOfTomorrow) ?? startOfTomorrow
+        let startOfDayAfter = calendar.date(byAdding: .day, value: 1, to: startOfTomorrow) ?? startOfTomorrow
+        let endOfLookahead = calendar.date(byAdding: .day, value: 1, to: startOfDayAfter) ?? startOfDayAfter
 
-        // Refresh at each future window boundary today and tomorrow (the snapshot carries
-        // tomorrow's doses), plus midnight, so a dose flips upcoming → due → overdue and
-        // the day turns over without waiting for the app to write.
-        var dates: Set<Date> = [now, startOfTomorrow]
+        // Refresh at each future window boundary over the two days the snapshot carries in
+        // full, plus both midnights, so a dose flips upcoming → due → overdue and Today /
+        // Tomorrow / Upcoming move along without waiting for the app to write.
+        var dates: Set<Date> = [now, startOfTomorrow, startOfDayAfter]
         for item in snapshot.items {
             for boundary in [item.scheduledAt, item.deadline, item.snoozedUntil].compactMap({ $0 }) {
-                if boundary > now && boundary < endOfTomorrow { dates.insert(boundary) }
+                if boundary > now && boundary < endOfLookahead { dates.insert(boundary) }
             }
         }
 
         let entries = dates.sorted().map { TodayEntry(date: $0, snapshot: snapshot) }
-        // Past tomorrow the snapshot has nothing more to say; the app rewrites it whenever
-        // it's foregrounded or a dose changes.
-        completion(Timeline(entries: entries, policy: .after(endOfTomorrow)))
+        // Past that the snapshot no longer has a full Tomorrow; the app rewrites it whenever
+        // it's foregrounded, a dose changes or the background refresh runs.
+        completion(Timeline(entries: entries, policy: .after(endOfLookahead)))
     }
 
     static func loadSnapshot() -> TodayWidgetSnapshot {
@@ -60,7 +61,7 @@ extension TodayWidgetSnapshot {
         let now = Date()
         func item(_ key: String, _ name: String, _ hue: Double, start: TimeInterval, end: TimeInterval, flexible: Bool) -> WidgetDoseItem {
             WidgetDoseItem(
-                occurrenceKey: key, displayName: name, kindSymbol: "pills.fill",
+                occurrenceKey: key, medicationID: name, displayName: name, kindSymbol: "pills.fill",
                 avatarHue: hue, takeWithFood: false, timingLabel: "Morning",
                 scheduledAt: now.addingTimeInterval(start), windowEnd: now.addingTimeInterval(end),
                 isFlexibleWindow: flexible, snoozedUntil: nil, isTaken: false, isSkipped: false,
@@ -74,6 +75,8 @@ extension TodayWidgetSnapshot {
                 item("a", "Metformin", 210, start: -7200, end: -3600, flexible: true),
                 item("b", "Lisinopril", 20, start: 3600, end: 10800, flexible: true),
                 item("c", "Vitamin D", 90, start: 21600, end: 25200, flexible: false),
+                item("d", "Metformin", 210, start: 86_400, end: 93_600, flexible: true),
+                item("e", "Weekly Shot", 280, start: 4 * 86_400, end: 4 * 86_400 + 3600, flexible: false),
             ]
         )
     }

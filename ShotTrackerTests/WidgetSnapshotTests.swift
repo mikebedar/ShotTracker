@@ -154,3 +154,129 @@ struct WidgetSnapshotWriterTests {
         #expect(snapshot.items.count == WidgetSnapshotWriter.itemLimit)
     }
 }
+
+/// Today / Tomorrow / Upcoming (2026-11-02): the widget always shows what's coming.
+@MainActor
+struct WidgetSectionsTests {
+    private static var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        return calendar
+    }
+
+    private static func date(_ day: Int, _ hour: Int) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 11, day: day, hour: hour))!
+    }
+
+    private func item(_ key: String, medication: String, day: Int, hour: Int, taken: Bool = false) -> WidgetDoseItem {
+        WidgetDoseItem(
+            occurrenceKey: key, medicationID: medication, displayName: medication, kindSymbol: "pills.fill",
+            avatarHue: 0, takeWithFood: false, timingLabel: "morning",
+            scheduledAt: Self.date(day, hour), windowEnd: Self.date(day, hour + 2), isFlexibleWindow: true,
+            snoozedUntil: nil, isTaken: taken, isSkipped: false,
+            storedStatus: taken ? "takenOnTime" : "upcoming"
+        )
+    }
+
+    @Test func splitsTodayTomorrowAndUpcoming() {
+        // Nov 2 (Mon): Daily taken this morning, due again tonight; tomorrow and the day after.
+        // Weekly: Friday. Monthly: the 20th.
+        let snapshot = TodayWidgetSnapshot(generatedAt: Self.date(2, 9), showMedicationNames: true, items: [
+            item("daily-am", medication: "Daily", day: 2, hour: 6, taken: true),
+            item("daily-pm", medication: "Daily", day: 2, hour: 20),
+            item("daily-3", medication: "Daily", day: 3, hour: 6),
+            item("daily-4", medication: "Daily", day: 4, hour: 6),
+            item("weekly", medication: "Weekly", day: 6, hour: 8),
+            item("monthly", medication: "Monthly", day: 20, hour: 8),
+        ])
+
+        let monday = snapshot.sections(at: Self.date(2, 9), calendar: Self.calendar)
+        #expect(monday.today.map(\.occurrenceKey) == ["daily-pm"])
+        #expect(monday.tomorrow.map(\.occurrenceKey) == ["daily-3"])
+        #expect(monday.upcoming.map(\.occurrenceKey) == ["weekly", "monthly"], "Daily's later doses aren't 'upcoming'")
+
+        // Once tonight's dose is taken (the app rewrites), today is empty but the rest stays.
+        var done = snapshot
+        done.items = done.items.map { $0.occurrenceKey == "daily-pm" ? item("daily-pm", medication: "Daily", day: 2, hour: 20, taken: true) : $0 }
+        let evening = done.sections(at: Self.date(2, 22), calendar: Self.calendar)
+        #expect(evening.today.isEmpty)
+        #expect(evening.tomorrow.map(\.occurrenceKey) == ["daily-3"])
+        #expect(evening.upcoming.map(\.occurrenceKey) == ["weekly", "monthly"])
+
+        // After midnight without a rewrite, everything moves up a day.
+        let tuesday = done.sections(at: Self.date(3, 1), calendar: Self.calendar)
+        #expect(tuesday.today.map(\.occurrenceKey) == ["daily-3"])
+        #expect(tuesday.tomorrow.map(\.occurrenceKey) == ["daily-4"])
+        #expect(tuesday.upcoming.map(\.occurrenceKey) == ["weekly", "monthly"])
+    }
+
+    @Test func namesTheDay() {
+        let now = Self.date(2, 9)
+        func day(_ d: Int) -> String? { item("x", medication: "A", day: d, hour: 8).dayText(relativeTo: now, calendar: Self.calendar) }
+        #expect(day(2) == nil)
+        #expect(day(3) == "Tomorrow")
+        #expect(day(6) == Date.FormatStyle(timeZone: Self.calendar.timeZone).weekday(.wide).format(Self.date(6, 8)))
+        #expect(day(20) == Date.FormatStyle(timeZone: Self.calendar.timeZone).month(.abbreviated).day().format(Self.date(20, 8)))
+    }
+
+    @Test func laterDosesSayHowFarAndWhen() {
+        let now = Self.date(2, 9)
+        let friday = item("x", medication: "A", day: 6, hour: 18)
+        #expect(friday.inDaysText(relativeTo: now, calendar: Self.calendar) == "in 4 days")
+        #expect(item("y", medication: "A", day: 3, hour: 8).inDaysText(relativeTo: now, calendar: Self.calendar) == nil)
+        // A named slot reads as its slot, not a deadline days away.
+        var evening = friday
+        evening.slotTitle = "Evening"
+        #expect(evening.slotOrTimeText(localTimeZone: Self.calendar.timeZone) == "Evening")
+        var exact = friday
+        exact.isFlexibleWindow = false
+        exact.homeTimeZoneIdentifier = "UTC"
+        #expect(exact.slotOrTimeText(localTimeZone: Self.calendar.timeZone) == ZonedTimeFormatter(home: Self.calendar.timeZone, local: Self.calendar.timeZone).time(Self.date(6, 18)))
+    }
+
+    @Test func everyPartGetsARowFirst() {
+        typealias S = TodayWidgetSnapshot.Sections
+        #expect(S.rowCounts(available: [5, 2, 3], rows: 3) == [1, 1, 1])
+        #expect(S.rowCounts(available: [5, 2, 3], rows: 5) == [3, 1, 1])
+        #expect(S.rowCounts(available: [0, 2, 3], rows: 3) == [0, 2, 1])
+        #expect(S.rowCounts(available: [1, 0, 0], rows: 3) == [1, 0, 0])
+        #expect(S.rowCounts(available: [0, 0, 4], rows: 2) == [0, 0, 2])
+    }
+
+    @Test func writerCarriesTwoDaysAndEachMedicationsNextDose() throws {
+        let context = try TestSupport.makeContext()
+        let cal = Calendar.current
+        let base = cal.startOfDay(for: .now)
+        func at(day: Int, hour: Int) -> Date { cal.date(byAdding: .hour, value: day * 24 + hour, to: base)! }
+
+        let daily = Medication(displayName: "Daily")
+        let weekly = Medication(displayName: "Weekly")
+        let archived = Medication(displayName: "Archived")
+        archived.isActive = false
+        for medication in [daily, weekly, archived] { context.insert(medication) }
+        func dose(_ key: String, _ medication: Medication, day: Int) {
+            context.insert(ScheduledDose(
+                occurrenceKey: key, regimenVersion: 1, scheduledAt: at(day: day, hour: 8), timingLabel: "morning",
+                reminderWindowMinutes: 60, graceWindowMinutes: 60, windowEndAt: at(day: day, hour: 10), medication: medication
+            ))
+        }
+        for day in 1...10 { dose("daily-\(day)", daily, day: day) }
+        dose("weekly-5", weekly, day: 5)
+        dose("weekly-12", weekly, day: 12)
+        dose("archived-4", archived, day: 4)
+        try context.save()
+
+        let snapshot = WidgetSnapshotWriter.buildSnapshot(
+            context: context, evaluator: DoseStatusEvaluator(), preferences: .default, now: at(day: 0, hour: 12)
+        )
+        #expect(snapshot.items.map(\.occurrenceKey) == ["daily-1", "daily-2", "weekly-5"])
+
+        // Switched off in Settings → Medications on the widget: gone from every part.
+        weekly.isShownOnWidget = false
+        let withoutWeekly = WidgetSnapshotWriter.buildSnapshot(
+            context: context, evaluator: DoseStatusEvaluator(), preferences: .default, now: at(day: 0, hour: 12)
+        )
+        #expect(withoutWeekly.items.map(\.occurrenceKey) == ["daily-1", "daily-2"])
+        #expect(daily.showOnWidget == nil && daily.isShownOnWidget, "On unless switched off")
+    }
+}

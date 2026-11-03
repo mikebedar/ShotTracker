@@ -19,6 +19,8 @@ enum AccessibilityID {
     static let snoozeDoseButton = "button.snoozeDose"
     static let skipDoseButton = "button.skipDose"
     static let notificationToggle = "toggle.notifications"
+    static let widgetMedicationsRow = "row.widgetMedications"
+    static func widgetMedicationToggle(_ id: UUID) -> String { "toggle.widgetMedication.\(id.uuidString)" }
     static let homeTimeZoneRow = "row.homeTimeZone"
     static let homeTimeZoneNote = "text.homeTimeZoneNote"
     static let travelPolicyPicker = "picker.travelPolicy"
