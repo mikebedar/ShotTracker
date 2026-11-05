@@ -673,7 +673,7 @@ struct EditMedicationView: View {
 
         draft.canonicalName = selection.result.canonicalName
         draft.normalizedMedicationCode = selection.variant.rxcui ?? selection.result.rxNormCode ?? ""
-        draft.selectedStrengthAndForm = selection.variant.strengthAndForm.isEmpty ? nil : selection.variant.strengthAndForm
+        draft.selectedStrengthAndForm = selection.strengthText
         draft.kind = inferredMedicationKind(fromRouteSummary: selection.result.routeSummary)
         draft.drugLabelInfo = nil
         if draft.displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

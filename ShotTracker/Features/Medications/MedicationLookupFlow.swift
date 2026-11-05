@@ -5,6 +5,16 @@ import SwiftUI
 struct MedicationSelection: Equatable {
     let result: MedicationLookupResult
     let variant: MedicationVariant
+    /// What the box says, when it isn't what RxTerms already says ("75 mg/0.5 mL" for
+    /// "150 mg/ml Auto-Injector 0.5 ml"); see `PackageStrengthService`.
+    var boxText: String? = nil
+
+    /// The strength as the medication keeps it: the box first, so people recognise it.
+    var strengthText: String? {
+        let strength = variant.strengthAndForm
+        guard let boxText else { return strength.isEmpty ? nil : strength }
+        return strength.isEmpty ? boxText : "\(boxText) (\(strength))"
+    }
 }
 
 /// Lookup-mode identity section: search list, or — once a variant is confirmed — a
@@ -63,8 +73,8 @@ struct MedicationLookupIdentitySection: View {
             .accessibilityIdentifier(AccessibilityID.medicationLookupResultRow)
         } else {
             NavigationLink {
-                MedicationVariantPickerView(result: result) { variant in
-                    selection = MedicationSelection(result: result, variant: variant)
+                MedicationVariantPickerView(result: result) { variant, boxText in
+                    selection = MedicationSelection(result: result, variant: variant, boxText: boxText)
                 }
             } label: {
                 MedicationLookupResultRow(result: result)
@@ -105,8 +115,8 @@ private struct MedicationLookupConfirmedCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(selection.result.canonicalName)
                         .font(.headline)
-                    if !selection.variant.strengthAndForm.isEmpty {
-                        Text(selection.variant.strengthAndForm)
+                    if let strengthText = selection.strengthText {
+                        Text(strengthText)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -128,25 +138,55 @@ private struct MedicationLookupConfirmedCard: View {
     }
 }
 
-/// Pushed screen listing every strength/form for a drug+route search result.
+/// Pushed screen listing every strength/form for a drug+route search result. Each row
+/// leads with what the box says when that differs from RxTerms' wording (an injectable's
+/// dose per pen rather than per mL), loaded once the screen shows.
 private struct MedicationVariantPickerView: View {
     @Environment(\.dismiss) private var dismiss
     let result: MedicationLookupResult
-    let onSelect: (MedicationVariant) -> Void
+    let onSelect: (MedicationVariant, String?) -> Void
+
+    @State private var boxStrengths: [String: String] = [:]
 
     var body: some View {
-        List(result.variants) { variant in
-            Button {
-                onSelect(variant)
-                dismiss()
-            } label: {
-                Text(variant.strengthAndForm)
-                    .foregroundStyle(.primary)
+        List {
+            Section {
+                ForEach(result.variants) { variant in
+                    let boxText = boxText(for: variant)
+                    Button {
+                        onSelect(variant, boxText)
+                        dismiss()
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            if let boxText {
+                                Text(boxText)
+                                    .foregroundStyle(.primary)
+                                Text(variant.strengthAndForm)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            } else {
+                                Text(variant.strengthAndForm)
+                                    .foregroundStyle(.primary)
+                            }
+                        }
+                    }
+                    .accessibilityIdentifier(AccessibilityID.medicationLookupVariantRow)
+                }
+            } footer: {
+                if !boxStrengths.isEmpty {
+                    Text("The first line is the strength printed on the box, from the FDA's drug listings.")
+                }
             }
-            .accessibilityIdentifier(AccessibilityID.medicationLookupVariantRow)
         }
         .navigationTitle(result.canonicalName)
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            boxStrengths = await PackageStrengthService.boxStrengths(rxcuis: result.variants.compactMap(\.rxcui))
+        }
+    }
+
+    private func boxText(for variant: MedicationVariant) -> String? {
+        PackageStrengthService.boxText(variant.rxcui.flatMap { boxStrengths[$0] }, beside: variant.strengthAndForm)
     }
 }
 
