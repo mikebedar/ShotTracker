@@ -152,6 +152,9 @@ enum TimingAnchorKind: String, Codable, CaseIterable, Identifiable {
     case evening
     case night
     case bedtime
+    /// "Sometime today" (2026-11-27, "i need a way to just say sometime today"): a window
+    /// over the whole day, so the dose is due from midnight and on time until it ends.
+    case anytime
 
     var id: String { rawValue }
 
@@ -163,6 +166,7 @@ enum TimingAnchorKind: String, Codable, CaseIterable, Identifiable {
         case .evening: "Evening"
         case .night: "Night"
         case .bedtime: "Before bed"
+        case .anytime: "Any time"
         }
     }
 
@@ -178,6 +182,7 @@ enum TimingAnchorKind: String, Codable, CaseIterable, Identifiable {
         case .evening: DoseWindow(start: ClockTime(hour: 17, minute: 0), end: ClockTime(hour: 21, minute: 0))
         case .night: DoseWindow(start: ClockTime(hour: 20, minute: 0), end: ClockTime(hour: 23, minute: 0))
         case .bedtime: DoseWindow(start: ClockTime(hour: 20, minute: 0), end: ClockTime(hour: 23, minute: 30))
+        case .anytime: DoseWindow(start: ClockTime(hour: 0, minute: 0), end: ClockTime(hour: 23, minute: 59))
         }
     }
 }
@@ -349,6 +354,11 @@ struct DoseWindow: Codable, Hashable {
     /// Minutes from start to end (clamped ≥ 0).
     var durationMinutes: Int {
         max(0, (end.hour * 60 + end.minute) - (start.hour * 60 + start.minute))
+    }
+
+    /// Midnight to 11:59 PM: "Any time" as it comes.
+    var isWholeDay: Bool {
+        start.hour == 0 && start.minute == 0 && end.hour == 23 && end.minute == 59
     }
 }
 
@@ -1066,6 +1076,9 @@ final class ScheduledDose {
 
     /// True when this dose spans a real range rather than a single instant + grace.
     var isFlexibleWindow: Bool { windowEndAt != nil }
+
+    /// An "Any time" dose: its window is the day, so its start time means nothing to show.
+    var isAnyTime: Bool { timingLabel == TimingAnchorKind.anytime.slotLabel }
 
     /// Cumulative snooze, in minutes (0 when never snoozed or on pre-tracking rows).
     var snoozeOffset: Int { max(0, snoozeOffsetMinutes ?? 0) }

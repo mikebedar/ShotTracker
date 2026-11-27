@@ -9,8 +9,29 @@ struct ComingUpRow: View {
     let dose: ScheduledDose
     let medication: Medication?
     var isForecasted: Bool = false
+    /// Logs this later dose as taken now (a weekly shot a day early); nil hides the button.
+    /// The screen offers it only for a medication with no dose today: tomorrow's daily pill
+    /// taken today is a double dose.
+    var onTakeEarly: (() -> Void)?
 
     var body: some View {
+        Column(alignment: .trailing, spacing: .none) {
+            summary
+            if let onTakeEarly {
+                // Compact, under the time: one per medication with nothing left today.
+                Button(action: onTakeEarly) {
+                    Label("Take Early", systemImage: "checkmark")
+                        .textRole(.label)
+                        .frame(minHeight: TouchTarget.minimum)
+                }
+                .linkButtonStyle()
+                .accessibilityIdentifier(AccessibilityID.takeEarlyButton(dose.id))
+                .accessibilityHint("Logs this dose as taken now, before its day.")
+            }
+        }
+    }
+
+    private var summary: some View {
         AdaptiveStack(spacing: .m, stacking: .atAccessibilitySizes) {
             Image(systemName: (medication?.kind ?? .oral).symbolName)
                 .foregroundStyle(Theme.Color.textTertiary)

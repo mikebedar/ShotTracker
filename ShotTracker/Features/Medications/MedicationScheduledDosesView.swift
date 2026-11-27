@@ -63,6 +63,10 @@ struct MedicationScheduledDosesView: View {
                                         .foregroundStyle(.secondary)
                                         .accessibilityHidden(true)
                                 }
+                            } else if dose.isAnyTime {
+                                // "Any time • Dec 4, 2026": the window is the day.
+                                Text("\(dose.slotTitle) • \(dose.scheduledAt.formatted(date: .abbreviated, time: .omitted))")
+                                    .font(.headline)
                             } else {
                                 Text("\(dose.slotTitle) • \(times.dateTime(dose.scheduledAt))")
                                     .font(.headline)

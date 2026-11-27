@@ -35,7 +35,7 @@ final class MedicationArchiveUITests: XCTestCase {
         // label rather than the per-dose identifier, since we only need "the first Take
         // button" here — rows are chronological, so the first one is today's.
         app.buttons["Scheduled doses"].tap()
-        let takeButton = app.buttons.matching(NSPredicate(format: "label == %@", "Take")).firstMatch
+        let takeButton = app.buttons.matching(NSPredicate(format: "label == 'Take' OR label == 'Take Early'")).firstMatch
         XCTAssertTrue(takeButton.waitForExistence(timeout: 5), "Newly added daily medication should have a scheduled dose today")
         takeButton.tap()
         // The Take's toast floats above the tab bar, over the bottom of the list, where Delete is: let it go first.

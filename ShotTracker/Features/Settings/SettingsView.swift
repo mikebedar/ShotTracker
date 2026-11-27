@@ -16,6 +16,7 @@ struct SettingsView: View {
         .evening,
         .night,
         .bedtime,
+        .anytime,
     ]
 
     var body: some View {

@@ -150,6 +150,11 @@ private struct SummaryWords {
 
     func timing(_ inputs: ScheduleSummary.Inputs, preferences: AppPreferences) -> String {
         let parts = inputs.timings.map { timing -> String in
+            if timing.kind == .anytime, let window = window(of: timing, preferences: preferences) {
+                return window.isWholeDay
+                    ? String(localized: "any time of the day", comment: "Schedule summary: an Any time dose over the whole day")
+                    : String(localized: "any time \(clock(window.start))–\(clock(window.end))", comment: "Schedule summary: an Any time dose and its window")
+            }
             if let window = window(of: timing, preferences: preferences) {
                 return String(localized: "\(timing.kind.title) anytime \(clock(window.start))–\(clock(window.end))", comment: "Schedule summary: a slot and its window")
             }

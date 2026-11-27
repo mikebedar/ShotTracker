@@ -244,4 +244,91 @@ final class AppFlowUITests: XCTestCase {
         let summary = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Phase 1: daily, 7 days")).firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 5))
     }
+
+    /// "Any time": a weekly shot due all day, not "upcoming at 8 PM".
+    @MainActor
+    func testAnyTimeDoseIsDueAllDay() throws {
+        let app = XCUIApplication.launchedForTesting()
+        app.tab("tab.medications").tap()
+        app.buttons["button.addMedication"].tap()
+        app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
+        let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5))
+        nameField.tap()
+        nameField.typeText("Any Time Shot\n")
+
+        let frequency = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Frequency'")).firstMatch
+        XCTAssertTrue(app.scrollUntilHittable(frequency))
+        frequency.tap()
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Weekly'")).firstMatch.tap()
+
+        let when = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'When'")).firstMatch
+        XCTAssertTrue(app.scrollUntilHittable(when))
+        when.tap()
+        let anyTime = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Any time'")).firstMatch
+        XCTAssertTrue(anyTime.waitForExistence(timeout: 5))
+        anyTime.tap()
+        app.saveMedication()
+
+        app.tab("tab.today").tap()
+        let card = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Any Time Shot, due, Any time today'")).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 5), "Due now, any time today")
+        shoot("any-time-card")
+    }
+
+    /// A weekly shot whose day is tomorrow: Coming Up offers Take Early, which logs it
+    /// now and moves it to today's Completed.
+    @MainActor
+    func testComingUpDoseCanBeTakenEarly() throws {
+        let app = XCUIApplication.launchedForTesting()
+        app.tab("tab.medications").tap()
+        app.buttons["button.addMedication"].tap()
+        app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
+        let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
+        XCTAssertTrue(nameField.waitForExistence(timeout: 5))
+        nameField.tap()
+        nameField.typeText("Early Shot\n")
+
+        let frequency = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Frequency'")).firstMatch
+        XCTAssertTrue(app.scrollUntilHittable(frequency))
+        frequency.tap()
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Weekly'")).firstMatch.tap()
+
+        // Tomorrow's weekday on, today's off (the form keeps at least one).
+        let calendar = Calendar.current
+        let today = calendar.component(.weekday, from: .now)
+        let tomorrow = today % 7 + 1
+        let tomorrowButton = app.buttons[calendar.weekdaySymbols[tomorrow - 1]]
+        XCTAssertTrue(app.scrollUntilHittable(tomorrowButton))
+        tomorrowButton.tap()
+        app.buttons[calendar.weekdaySymbols[today - 1]].tap()
+        app.saveMedication()
+
+        app.tab("tab.today").tap()
+        let button = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'button.takeEarly.'")).firstMatch
+        XCTAssertTrue(app.scrollUntilHittable(button), "Coming Up offers Take Early")
+        let identifier = button.identifier
+        shoot("coming-up-take-early")
+        button.tap()
+        XCTAssertTrue(app.staticTexts["Marked Early Shot as taken"].waitForExistence(timeout: 5))
+        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.buttons[identifier])
+        wait(for: [gone], timeout: 5)
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Early Shot, taken'")).firstMatch.exists,
+                      "Today's Completed has it")
+    }
+
+    /// With `SCREENSHOT_DIR` set, asks the host for a screenshot (the screenshot tour's
+    /// request/PNG protocol); a no-op otherwise.
+    private func shoot(_ name: String) {
+        guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"], !path.isEmpty else { return }
+        let directory = URL(fileURLWithPath: path)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let png = directory.appendingPathComponent("\(name).png")
+        try? FileManager.default.removeItem(at: png)
+        FileManager.default.createFile(atPath: directory.appendingPathComponent("\(name).request").path, contents: nil)
+        let deadline = Date().addingTimeInterval(30)
+        while !FileManager.default.fileExists(atPath: png.path), Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+    }
 }

@@ -44,8 +44,10 @@ final class DoseRowAccessibilityUITests: XCTestCase {
         let firstCell = cells.element(boundBy: 0)
         let secondCell = cells.element(boundBy: 1)
 
-        let firstTake = firstCell.buttons["Take"]
-        let secondTake = secondCell.buttons["Take"]
+        // "Take", or "Take Early" on a dose whose window hasn't opened.
+        let take = NSPredicate(format: "label == 'Take' OR label == 'Take Early'")
+        let firstTake = firstCell.buttons.matching(take).firstMatch
+        let secondTake = secondCell.buttons.matching(take).firstMatch
         XCTAssertTrue(firstTake.exists)
         XCTAssertTrue(secondTake.exists)
 

@@ -35,6 +35,8 @@ extension EnvironmentValues {
 struct DoseClockText {
     let slot: SlotClockLabel?
     let times: ZonedTimeFormatter
+    /// An "Any time" dose: lists show "Any time", not its window's midnight start.
+    var isAnyTime = false
 
     /// `medication` is needed for a forecast dose (no relationship); `device` is where the
     /// device is — or, for history, where the dose was logged.
@@ -47,6 +49,7 @@ struct DoseClockText {
     ) {
         let home = (medication ?? dose.medication)?.homeTimeZone(forVersion: dose.regimenVersion)
         let clock = dose.clockTimeZoneIdentifier.flatMap(TimeZone.init(identifier:)) ?? home
+        isAnyTime = dose.isAnyTime
         if dose.isFlexibleWindow {
             let label = SlotClockLabel(
                 slotTitle: dose.slotTitle,
@@ -78,19 +81,22 @@ struct DoseClockText {
     /// A dose's time in a list: "6:00 AM" at home, "Morning (Paris) · 6:00 AM" for a slot
     /// away from home, "8:00 AM home · 2:00 PM here" for a specific time.
     func point(_ date: Date) -> String {
-        guard let slot = awaySlot else { return times.time(date) }
+        guard let slot = awaySlot else { return isAnyTime ? TimingAnchorKind.anytime.title : times.time(date) }
         return String(localized: "\(slot.title) · \(slot.time(date))", comment: "A dose slot named with its clock and its time, e.g. Morning (Paris) · 6:00 AM")
     }
 
     /// `point` with a date: "Oct 23, 2026 at 6:00 AM", "Morning (Paris) · Oct 23, 2026 at 6:00 AM".
     func pointWithDate(_ date: Date) -> String {
-        guard let slot = awaySlot else { return times.dateTime(date) }
+        guard let slot = awaySlot else {
+            guard isAnyTime else { return times.dateTime(date) }
+            return String(localized: "\(date.formatted(date: .abbreviated, time: .omitted)) · any time", comment: "An Any time dose's day in a list, e.g. Dec 4, 2026 · any time")
+        }
         return String(localized: "\(slot.title) · \(slot.dateTime(date))", comment: "A dose slot named with its clock, its date and time")
     }
 
     /// Spoken `point`: "6:00 AM", "Morning in Paris, 6:00 AM; at home it's night, 12:00 AM".
     func spokenPoint(_ date: Date) -> String {
-        guard let slot = awaySlot else { return times.spokenTime(date) }
+        guard let slot = awaySlot else { return isAnyTime ? String(localized: "any time", comment: "Spoken time of an Any time dose") : times.spokenTime(date) }
         return spoken(slot: slot, time: slot.time(date), detail: slot.spokenDetail(date))
     }
 

@@ -46,6 +46,11 @@ enum AccessibilityID {
         "button.takeDose.\(id.uuidString)"
     }
 
+    /// Coming Up's Take Early, on a later day's dose.
+    static func takeEarlyButton(_ id: UUID) -> String {
+        "button.takeEarly.\(id.uuidString)"
+    }
+
     static func snoozeDoseButton(_ id: UUID) -> String {
         "button.snoozeDose.\(id.uuidString)"
     }

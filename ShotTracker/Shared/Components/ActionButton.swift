@@ -107,13 +107,17 @@ struct DoseActionBar: View {
 
     @ViewBuilder
     private var buttons: some View {
+        // Before its window opens the dose can still be taken: say so ("i should have a way
+        // to mark that i'm taking it early", 2026-11-27).
         ActionButton(
-            title: "Take",
+            title: status == .upcoming ? "Take Early" : "Take",
             systemImage: "checkmark",
             kind: .primary(urgent: status == .overdue),
             action: onTake,
             accessibilityIdentifier: AccessibilityID.takeDoseButton(doseID),
-            accessibilityHint: "Logs this scheduled dose as taken."
+            accessibilityHint: status == .upcoming
+                ? "Logs this dose as taken now, before its time."
+                : "Logs this scheduled dose as taken."
         )
         if let onSnooze {
             ActionButton(

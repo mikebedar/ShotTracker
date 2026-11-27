@@ -55,6 +55,7 @@ struct AppPreferences: Codable, Equatable {
         TimingAnchorKind.evening.rawValue: TimingAnchorKind.evening.defaultWindow!,
         TimingAnchorKind.night.rawValue: TimingAnchorKind.night.defaultWindow!,
         TimingAnchorKind.bedtime.rawValue: TimingAnchorKind.bedtime.defaultWindow!,
+        TimingAnchorKind.anytime.rawValue: TimingAnchorKind.anytime.defaultWindow!,
     ]
 
     static let `default` = AppPreferences(

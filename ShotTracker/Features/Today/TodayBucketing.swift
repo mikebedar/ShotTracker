@@ -33,7 +33,9 @@ enum TodayBucketing {
         let superseded = DoseSupersession.supersededIDs(in: doses, now: now, calendar: calendar)
 
         for dose in doses {
-            guard dose.scheduledAt < startOfTomorrow else { continue }
+            // A later day's dose taken early today belongs in today's Completed.
+            let completedToday = dose.completedAt.map { $0 >= startOfToday && $0 < startOfTomorrow } ?? false
+            guard dose.scheduledAt < startOfTomorrow || completedToday else { continue }
             // An archived medication's leftover rows never belong on Today.
             if dose.medication?.isActive == false { continue }
 
@@ -70,6 +72,12 @@ enum TodayBucketing {
         buckets.completed.sort { $0.scheduledAt < $1.scheduledAt }
 
         return buckets
+    }
+
+    /// Medications with a dose scheduled today (taken or not). Their next dose in Coming Up
+    /// isn't offered early: tomorrow's daily pill taken today would be a second dose today.
+    static func medicationsWithADoseToday(_ doses: [ScheduledDose], now: Date = .now, calendar: Calendar = .current) -> Set<UUID> {
+        Set(doses.filter { calendar.isDate($0.scheduledAt, inSameDayAs: now) }.compactMap { $0.medication?.id })
     }
 
     struct ComingUpGroup: Identifiable {

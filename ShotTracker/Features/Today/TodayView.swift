@@ -261,16 +261,30 @@ struct TodayView: View {
         ]
     }
 
+    private func canTakeEarly(_ item: DisplayDoseItem, doseToday: Set<UUID>) -> Bool {
+        guard !item.isForecasted, let medication = item.medication else { return false }
+        return !doseToday.contains(medication.id)
+    }
+
     @ViewBuilder
     private func comingUpSection(groups: [TodayBucketing.ComingUpGroup]) -> some View {
         if !groups.isEmpty {
+            let doseToday = TodayBucketing.medicationsWithADoseToday(doses)
             Column(spacing: .m) {
                 bucketHeader("Coming Up")
                 ForEach(groups) { group in
                     Column(alignment: .leading, spacing: .xs) {
                         DateGroupLabel(text: group.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
                         ForEach(group.items) { item in
-                            ComingUpRow(dose: item.dose, medication: item.medication, isForecasted: item.isForecasted)
+                            // A persisted next dose can be taken now (a weekly shot a day early) when
+                            // its medication has nothing today; a forecast beyond the 90-day window
+                            // has no row to log against.
+                            ComingUpRow(
+                                dose: item.dose,
+                                medication: item.medication,
+                                isForecasted: item.isForecasted,
+                                onTakeEarly: canTakeEarly(item, doseToday: doseToday) ? { takeDose(item.dose) } : nil
+                            )
                         }
                     }
                 }

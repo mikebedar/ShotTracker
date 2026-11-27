@@ -171,6 +171,9 @@ struct DoseCard: View {
     private var timingText: String {
         let clock = clockText
         if let slot = clock.awaySlot {
+            if dose.isAnyTime {
+                return String(localized: "\(slot.title) · by \(slot.time(dose.deadline))", comment: "An Any time dose away from home and its deadline on its own clock")
+            }
             // "Morning (Paris) · anytime by 12:00 PM" — on the slot's own clock.
             return String(localized: "\(slot.title) · anytime by \(slot.time(dose.deadline))", comment: "A dose slot away from home and its deadline on its own clock")
         }
@@ -202,6 +205,10 @@ struct DoseCard: View {
     }
 
     private func timingText(time: (Date) -> String) -> String {
+        if dose.isAnyTime {
+            // "Any time today · by 11:59 PM"
+            return "Any time today · by \(time(dose.deadline))"
+        }
         if dose.isFlexibleWindow {
             // "Morning · anytime by 12:00 PM" (a snooze moves the deadline: "by 12:20 PM")
             return "\(dose.slotTitle) · anytime by \(time(dose.deadline))"
