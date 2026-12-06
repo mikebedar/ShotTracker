@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, section-tab.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the day storyboard. Art direction v1.\nCanvas and protected areas: 228×48 px final, one small wide 76:16 cartouche section tab as perched at top center of first card in approved board, separate, no supporting card. Precisely horizontal, shaped stepped scalloped ends (8pt each), thin rolled warmed satin brass with honey-brown roll and a single fine glint around soft ivory slip. Blank flat 54×10 pt center region. One rim only.\nAppearance: day, gentle warm daylight. Light from the top left. Genuine transparent RGBA outside fully isolated silhouette and any short soft shadow, all sides uncropped, no background, no checkerboard. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "section-tab@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-25b435ad-7cb4-4a5e-ab65-8a80c3ed41bf.png",
+    "finishing": "Registered the shaped ends and short shadow, flattened the text aperture."
+  }
+}

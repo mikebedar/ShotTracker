@@ -48,8 +48,10 @@ struct MedicationHistoryDetailView: View {
                         refillRow(event)
                     }
                 }
+                .listRowGrounds()
             }
         }
+        .paneBackground()
         .navigationTitle("History")
     }
 

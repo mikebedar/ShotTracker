@@ -12,6 +12,7 @@ struct TodayView: View {
     ) private var medications: [Medication]
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.atelierTheme) private var theme
     @AppStorage("todayView.mode") private var viewModeRawValue = TodayViewMode.list.rawValue
     @State private var selectedCalendarDate = Calendar.current.startOfDay(for: .now)
     @Environment(\.presenter) private var presenter
@@ -108,7 +109,9 @@ struct TodayView: View {
                 }
             }
             .navigationTitle(navigationTitle)
-            .navigationBarTitleDisplayMode(viewMode == .list ? .large : .inline)
+            // Under the Apothecary the list draws its own title with the engraved sprig beside it (`listTitle`); the
+            // bar stays inline, holding the List/Calendar switch, and still names the screen "Today".
+            .navigationBarTitleDisplayMode(viewMode == .list && !drawsOwnTitle ? .large : .inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     Picker("View Mode", selection: Binding(
@@ -128,6 +131,18 @@ struct TodayView: View {
             }
         }
         .feedback(feedbackPulse)
+    }
+
+    private var drawsOwnTitle: Bool { ApothecaryArt.isActive(theme) }
+
+    /// "Today" in the display face with the sprig beside it, where the large title sat (the storyboard).
+    private var listTitle: some View {
+        HStack(alignment: .lastTextBaseline, spacing: 8) { // ds-allow: the sprig sits close to the title (storyboard)
+            Text("Today")
+                .textRole(.display)
+                .accessibilityAddTraits(.isHeader)
+            TitleSprig()
+        }
     }
 
     private var navigationTitle: String {
@@ -163,6 +178,7 @@ struct TodayView: View {
                 .padding(.top, Theme.Spacing.s7)
             } else {
                 LazyVStack(alignment: .leading, spacing: Theme.Spacing.s6) {
+                    if drawsOwnTitle { listTitle }
                     if pendingEmpty {
                         if buckets.completed.isEmpty {
                             EmptyStateBanner(
@@ -196,7 +212,7 @@ struct TodayView: View {
                 .swipeActionsContainer()
             }
         }
-        .background(Theme.Color.background)
+        .apothecaryPage()
         .accessibilityElement(children: .contain)
         .refreshable {
             dependencies.refreshSchedules(context: modelContext)
@@ -226,7 +242,9 @@ struct TodayView: View {
                         onTake: { takeDose(dose) },
                         onSnooze: DoseActions.canSnooze(dose, status: status) ? { snoozeDose(dose) } : nil,
                         onSkip: { skipDose(dose) },
-                        onUndo: { undoDose(dose) }
+                        onUndo: { undoDose(dose) },
+                        // Only the first card of a section carries the tab: the header and badge say it too.
+                        sectionTab: dose.id == doses.first?.id ? title : nil
                     )
                     .rowSwipeActions(swipeActions(for: dose, status: status))
                     // A taken dose pops into Completed (the haptic is `feedbackPulse`'s); elsewhere a card arrives as a row.

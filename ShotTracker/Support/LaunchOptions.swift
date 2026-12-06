@@ -20,7 +20,7 @@ import Foundation
 /// - `-demoHomeTimeZone <identifier>`: the zone `DemoData`'s schedules are written in
 ///   (default: the device's), e.g. `America/New_York` with `-deviceTimeZone Europe/Paris`
 ///   for a two-zone Today.
-/// - `-atelierTheme <id>`: start on that Atelier theme, never stored (`shottracker`, `system`, `warm`, `studio`,
+/// - `-atelierTheme <id>`: start on that Atelier theme, never stored (`apothecary`, `shottracker`, `system`, `warm`, `studio`,
 ///   `contrast`, or `canary`, which paints everything the theme reaches in loud colours).
 /// - `-atelierMotion system|reduced|off`: transient motion preference for UI checks.
 /// - `-atelierAppearance system|light|dark`: transient color scheme for captures.

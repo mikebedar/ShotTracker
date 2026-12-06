@@ -44,8 +44,10 @@ struct ArchivedMedicationsView: View {
                     }
                     .padding(.vertical, 2)
                 }
+                .listRowGrounds()
             }
         }
+        .paneBackground()
         .navigationTitle("Archived")
     }
 

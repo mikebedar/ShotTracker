@@ -246,6 +246,11 @@ struct AddMedicationPlan {
         applyDefaults()
     }
 
+    /// The Apothecary artwork ("Looks like"); nil = the kind's default.
+    mutating func setVessel(_ vessel: MedicationVessel?) {
+        draft.vessel = vessel
+    }
+
     mutating func setTakeWithFood(_ value: Bool) {
         draft.takeWithFood = value && draft.kind == .oral
     }

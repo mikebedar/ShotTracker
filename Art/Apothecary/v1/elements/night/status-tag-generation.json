@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, status-tag.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the night storyboard. Art direction v1.\nCanvas and protected areas: 180×48 px final, shallow horizontal 60:16 neutral muted taupe paper tag for system color tinting, a single blank clipped paper slip with tiny chamfers only within its 4pt caps. Thin subtle creased paper edge. Quiet mushroom-brown uniformly flat center aperture, no grain or tonal gradients in aperture. No metal frame, decorative rules, marks or hardware.\nAppearance: night, same dispensary object seen by lamplight on plum felt, trim dimmer than ivory text, warm narrow reflections. Light from the top left. Genuine transparent RGBA outside fully isolated silhouette and any short soft shadow, all sides uncropped, no background, no checkerboard. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "status-tag@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-198ef805-6b5c-4cce-b8be-ca9e3d904406.png",
+    "finishing": "Protected 4 pt caps and flattened the neutral paper aperture."
+  }
+}

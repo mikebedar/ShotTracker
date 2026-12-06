@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, page-ground.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the day storyboard. Art direction v1.\nCanvas and protected areas: 300×300 px final, full bleed seamless square flat macro material swatch of ivory fine woven linen #F2E3CF, small irregular yarns in plain weave. Even diffuse value edge to edge, consistent thread scale, subtly visible, rectified overhead, no folds, shading, hotspots, shadows or objects. Surface fills entire image, periodic both directions, for quiet page margins.\nAppearance: day, gentle warm daylight. Light from the top left. Opaque full tile. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "page-ground@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-9fb5f893-e90c-4d58-912a-eac01ca699d6.png",
+    "finishing": "Cropped the generated cloth, normalized the page value and crossfaded the repeat in both directions."
+  }
+}

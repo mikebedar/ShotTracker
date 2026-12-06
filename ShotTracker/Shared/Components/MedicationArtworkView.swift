@@ -1,11 +1,12 @@
 import Atelier
 import SwiftUI
 
-/// Medication artwork: the medication's photo if set, otherwise a colored-letter
-/// avatar (hue derived from `Medication.avatarHue`, initial from `displayName`) —
-/// mirrors the source design's per-medication `Avatar` component.
+/// Medication artwork: the medication's photo if set; under the Apothecary theme its glass vessel
+/// (`MedicationVessel`, painted art in `Assets.xcassets/Apothecary`, coloured by `avatarHue`); otherwise a
+/// coloured-letter avatar (hue from `Medication.avatarHue`, initial from `displayName`).
 struct MedicationArtworkView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.atelierTheme) private var theme
     @ScaledMetric private var sideLength: CGFloat
 
     let medication: Medication
@@ -28,6 +29,17 @@ struct MedicationArtworkView: View {
     }
 
     var body: some View {
+        if medication.imageData == nil, ApothecaryArt.isActive(theme) {
+            VesselImage(vessel: medication.vessel, hue: medication.avatarHue)
+                .frame(width: side, height: side)
+                .dynamicTypeSize(...DynamicTypeSize.artworkScaleCap)
+                .accessibilityHidden(true)
+        } else {
+            framedArtwork
+        }
+    }
+
+    private var framedArtwork: some View {
         Group {
             if let imageData = medication.imageData, let uiImage = UIImage(data: imageData) {
                 Image(uiImage: uiImage)

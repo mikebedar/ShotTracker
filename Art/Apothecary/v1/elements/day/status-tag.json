@@ -1,0 +1,14 @@
+{
+  "kind": "9-slice",
+  "sizeInPoints": {
+    "width": 60,
+    "height": 16
+  },
+  "insets": {
+    "top": 4,
+    "leading": 4,
+    "bottom": 4,
+    "trailing": 4
+  },
+  "resizingMode": "stretch"
+}

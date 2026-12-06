@@ -41,6 +41,9 @@ enum AccessibilityID {
     /// An `OptionCardGroup` on a wizard step: its options are `wizard.<step>.option.<id>`.
     static func wizardChoices(_ step: String) -> String { "wizard.\(step)" }
 
+    /// A "Looks like" tile (`VesselPicker`): `vessel.tablets`.
+    static func vesselOption(_ vessel: String) -> String { "vessel.\(vessel)" }
+
     static func medicationRow(_ id: UUID) -> String {
         "row.medication.\(id.uuidString)"
     }

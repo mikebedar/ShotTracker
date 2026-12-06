@@ -1,0 +1,18 @@
+{
+  "tool": "image_gen",
+  "prompt": "ShotTracker, Victorian apothecary medication artwork, night pen-amber. A single isolated, carefully modelled miniature for a 44 × 44 pt dose-card slot (132 × 132 px final). Images 1–2 are the approved day and night Today boards, 3–4 the light and dark app icons for materials and light, 5 the existing amber bottle cutouts at native resolution (day on the left, night on the right). Match the night bottle's treatment and the night board's lighting. Paint only the following subject, fully visible and centred, with a similar visual weight and a 23–40 pt silhouette.\nOne capped auto-injector medication pen as a Victorian apothecary instrument, on a lower-left to upper-right diagonal. Slim substantial cylindrical cream enamel body, round button, flush protective cap, warm brass collar, one large longitudinal clear glass inspection window displaying coloured liquid. Closed cap conceals the needle. No pocket clip, nib or graduations. Colour of liquid: warm amber/honey.\nQuiet warm lamplight from top left with smoked bronze reflections, warm restrained highlights, rich shaded edges legible on aubergine. One short soft translucent contact shadow immediately below and a little to the right. Genuine transparent RGBA everywhere else. Tight coherent silhouette and clear material highlights for small size. No ground, backdrop, checkerboard, borders, extra props, lettering, numbers, text, emblems, skulls, poison imagery, blood, drips, droplets or red crosses.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png",
+    "../day/bottle-amber@3x.png",
+    "bottle-amber@3x.png"
+  ],
+  "path": "pen-amber@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24ca9-8de1-7252-9ae7-3a46a670137b/exec-2d0d1254-b6e3-4f6e-a618-052302a7e994.png",
+    "reference_layout": "The two original amber cutouts form a single 264 × 132 px reference, day at (0, 0) and night at (132, 0).",
+    "finishing": "Fitted the painted silhouette to the 44 pt slot with its generated alpha. Tapered distant shadow to keep contact local."
+  }
+}

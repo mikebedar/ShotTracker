@@ -29,6 +29,45 @@ enum MedicationKind: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// What a medication looks like in the Apothecary's artwork (decided 2026-12-06, "tablets on wax paper, bottles of
+/// powder … a syringe for injections"): picked in the Add flow and the form, nil until then = by kind. Purely visual;
+/// nothing is read from the drug's name or strength text.
+enum MedicationVessel: String, Codable, CaseIterable, Identifiable {
+    case bottle, tablets, capsules, powder, tincture, ointment
+    case syringe, pen, vial
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .bottle: String(localized: "Bottle", comment: "Medication artwork")
+        case .tablets: String(localized: "Tablets", comment: "Medication artwork")
+        case .capsules: String(localized: "Capsules", comment: "Medication artwork")
+        case .powder: String(localized: "Powder", comment: "Medication artwork")
+        case .tincture: String(localized: "Drops", comment: "Medication artwork: a dropper bottle")
+        case .ointment: String(localized: "Ointment", comment: "Medication artwork")
+        case .syringe: String(localized: "Syringe", comment: "Medication artwork")
+        case .pen: String(localized: "Pen", comment: "Medication artwork: an injector pen")
+        case .vial: String(localized: "Vial", comment: "Medication artwork")
+        }
+    }
+
+    /// The vessels offered for a kind, its default first.
+    static func choices(for kind: MedicationKind) -> [MedicationVessel] {
+        switch kind {
+        case .oral: [.bottle, .tablets, .capsules, .powder, .tincture, .ointment]
+        case .injection: [.syringe, .pen, .vial]
+        }
+    }
+
+    static func defaultFor(kind: MedicationKind) -> MedicationVessel {
+        choices(for: kind)[0]
+    }
+
+    /// Tablets and capsules come in white as well as the four glass colours.
+    var hasWhite: Bool { self == .tablets || self == .capsules }
+}
+
 enum DoseActionType: String, Codable, CaseIterable, Identifiable {
     case taken
     case skipped
@@ -586,6 +625,8 @@ final class Medication {
     /// Whether the home-screen widget features this medication (Settings → Medications
     /// on the Widget). nil = on, so every medication from before the setting shows.
     var showOnWidget: Bool?
+    /// The vessel drawn for this medication when it has no photo (`MedicationVessel`); nil = by kind.
+    var vesselRaw: String?
 
     @Relationship(deleteRule: .cascade, inverse: \MedicationRegimen.medication)
     var regimens: [MedicationRegimen]
@@ -661,6 +702,12 @@ final class Medication {
     var avatarHue: Double {
         let bytes = id.uuid
         return Double((Int(bytes.0) << 8 | Int(bytes.1)) % 360)
+    }
+
+    /// The vessel drawn for this medication (Apothecary artwork): the one picked, else the kind's default.
+    var vessel: MedicationVessel {
+        get { vesselRaw.flatMap(MedicationVessel.init(rawValue:)) ?? .defaultFor(kind: kind) }
+        set { vesselRaw = newValue.rawValue }
     }
 
     var isShownOnWidget: Bool {

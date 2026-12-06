@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "git@github.com:mikebedar/Atelier.git",
       "state" : {
-        "revision" : "cc7dea97e18242dcfd9ae60dbe6309aef3be8715",
-        "version" : "0.6.0"
+        "revision" : "06977f1232427f44759d571f64cec41264a3967e",
+        "version" : "0.7.0"
       }
     }
   ],

@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, top-moulding.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the night storyboard. Art direction v1.\nCanvas and protected areas: 1206×18 px final, one very long and extremely shallow horizontal polished mahogany lip in straight orthographic elevation like the top 6pt of the reference. Thin stepped wood profile, restrained upper-left ridge highlight, fine lengthwise wood grain in deep brown with dim copper along upper edge. Draw one uninterrupted rail fully visible with square ends, no framing wood above or below. Uniform cross-section, horizontally repeatable central grain.\nAppearance: night, same dispensary object seen by lamplight on plum felt, trim dimmer than ivory text, warm narrow reflections. Light from the top left. Genuine transparent RGBA outside fully isolated silhouette and any short soft shadow, all sides uncropped, no background, no checkerboard. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "top-moulding@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-cd629e02-0486-4a86-982f-22c1f2ddc617.png",
+    "finishing": "Trimmed the generated alpha and matched the center grain across the repeat junction."
+  }
+}

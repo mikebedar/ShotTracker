@@ -9,6 +9,8 @@ struct MedicationDraft {
     var notes = ""
     var imageData: Data?
     var kind: MedicationKind = .oral
+    /// The picked artwork; nil = the kind's default (and it follows the kind).
+    var vessel: MedicationVessel?
     var takeWithFood = false
     var timeSensitiveOverride: Bool? = nil
     var selectedStrengthAndForm: String?
@@ -65,6 +67,7 @@ struct MedicationDraft {
         notes = medication.notes
         imageData = medication.imageData
         kind = medication.kind
+        vessel = medication.vesselRaw.flatMap(MedicationVessel.init(rawValue:))
         takeWithFood = medication.takeWithFood
         timeSensitiveOverride = medication.timeSensitiveNotifications
         selectedStrengthAndForm = medication.selectedStrengthAndForm
@@ -617,6 +620,7 @@ struct EditMedicationView: View {
                     )
                 }
             }
+            .sheetGround()
             .presentationDetents([.large])
         }
     }
@@ -669,6 +673,8 @@ struct EditMedicationView: View {
             }
 
             Toggle("Take with food", isOn: $draft.takeWithFood)
+
+            VesselPicker(kind: draft.kind, selection: $draft.vessel, hue: medication?.avatarHue ?? 300)
 
             if let validationMessage {
                 Text(validationMessage)

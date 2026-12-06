@@ -356,6 +356,8 @@ struct AddMedicationWizard: View {
             if plan.draft.kind == .oral {
                 Toggle(String(localized: "Take with food", comment: "Add wizard"), isOn: Binding(get: { plan.draft.takeWithFood }, set: { plan.setTakeWithFood($0) }))
             }
+
+            VesselPicker(kind: plan.draft.kind, selection: Binding(get: { plan.draft.vessel }, set: { plan.setVessel($0) }))
         }
     }
 

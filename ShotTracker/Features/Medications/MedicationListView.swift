@@ -47,6 +47,7 @@ struct MedicationListView: View {
                                                             context: modelContext)
                             },
                         ])
+                        .listRowGrounds()
                     }
                 }
 
@@ -58,9 +59,11 @@ struct MedicationListView: View {
                             Label("Archived (\(archivedMedications.count))", systemImage: "archivebox")
                                 .foregroundStyle(.secondary)
                         }
+                        .listRowGrounds()
                     }
                 }
             }
+            .paneBackground()
             .navigationTitle("Medications")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -75,6 +78,7 @@ struct MedicationListView: View {
             .sheet(isPresented: $isPresentingAddMedication) {
                 // The guided flow; its first screen and review offer the full form.
                 AddMedicationWizard()
+                    .sheetGround()
             }
         }
     }

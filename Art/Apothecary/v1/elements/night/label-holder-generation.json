@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, label-holder.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the night storyboard. Art direction v1.\nCanvas and protected areas: 1110×600 px final. One broad rectangular dose label holder, straight-on, with a FLAT uniform solid #2E1722 paper insert and one thin 2pt rolled smoked antique bronze with a dim narrow copper glint, dark shadow rim. Tiny stepped clipped corners confined to 12 pt caps, one continuous metal edge like the FIRST card in the storyboard. Entire top edge uninterrupted and straight, NO tab or ornamental crest. All empty central paper and 16pt inner margins perfectly flat and blank, no texture or vignette. Entire frame visible and square-on, long rails straight and parallel to canvas. Aspect ratio 370:200.\nAppearance: night, same dispensary object seen by lamplight on plum felt, trim dimmer than ivory text, warm narrow reflections. Light from the top left. Genuine transparent RGBA outside fully isolated silhouette and any short soft shadow, all sides uncropped, no background, no checkerboard. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "label-holder@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-1bb1d2a0-76a7-4779-b777-b1a75a045e99.png",
+    "finishing": "Registered four 12 pt corners, adjusted the straight rails and flattened the paper to #2E1722."
+  }
+}

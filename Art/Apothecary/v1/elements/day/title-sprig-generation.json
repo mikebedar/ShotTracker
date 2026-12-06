@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, title-sprig.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the day storyboard. Art direction v1.\nCanvas and protected areas: 141×111 px final. A single delicate botanical engraving beside Today in the reference, one diagonal flowering twig from lower left to upper right, two open five-petaled flowers and a few serrated leaves with fine etched veins. Air between stems, medium-fine strokes legible at 47×37pt. Monochrome soft plum ink #634653. Printed ink strokes only on transparency, no paper and no cast shadow.\nAppearance: day, gentle warm daylight. Light from the top left. Genuine transparent RGBA outside fully isolated silhouette and any short soft shadow, all sides uncropped, no background, no checkerboard. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "title-sprig@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-3e851400-f52d-42bb-bbad-60c62d44ac0d.png",
+    "finishing": "Separated ink coverage from the petal washes and fitted the engraving to the title slot."
+  }
+}

@@ -1,0 +1,1102 @@
+{
+  "scale": 3,
+  "units": "points",
+  "elements": [
+    {
+      "name": "page-ground",
+      "appearance": "day",
+      "file": "day/page-ground@3x.png",
+      "sizeInPoints": {
+        "width": 100,
+        "height": 100
+      },
+      "kind": "tile",
+      "insets": null,
+      "useOnToday": "Today page margins. Feather to the solid page colour below headings and the status bar."
+    },
+    {
+      "name": "top-moulding",
+      "appearance": "day",
+      "file": "day/top-moulding@3x.png",
+      "sizeInPoints": {
+        "width": 402,
+        "height": 6
+      },
+      "kind": "3-slice",
+      "insets": {
+        "top": 0,
+        "leading": 6,
+        "bottom": 0,
+        "trailing": 6
+      },
+      "useOnToday": "Page-wide mahogany lip above the status row. Keep the height fixed."
+    },
+    {
+      "name": "label-holder",
+      "appearance": "day",
+      "file": "day/label-holder@3x.png",
+      "sizeInPoints": {
+        "width": 370,
+        "height": 200
+      },
+      "kind": "9-slice",
+      "insets": {
+        "top": 12,
+        "leading": 12,
+        "bottom": 12,
+        "trailing": 12
+      },
+      "useOnToday": "Every Today dose card, including continuation cards. Reserve 16 pt of inner padding."
+    },
+    {
+      "name": "section-tab",
+      "appearance": "day",
+      "file": "day/section-tab@3x.png",
+      "sizeInPoints": {
+        "width": 76,
+        "height": 16
+      },
+      "kind": "3-slice",
+      "insets": {
+        "top": 0,
+        "leading": 11,
+        "bottom": 0,
+        "trailing": 11
+      },
+      "useOnToday": "First dose card of each section only. Center horizontally, 7 pt above the holder top."
+    },
+    {
+      "name": "title-sprig",
+      "appearance": "day",
+      "file": "day/title-sprig@3x.png",
+      "sizeInPoints": {
+        "width": 47,
+        "height": 37
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Immediately to the right of the live Iowan Old Style Today title."
+    },
+    {
+      "name": "status-tag",
+      "appearance": "day",
+      "file": "day/status-tag@3x.png",
+      "sizeInPoints": {
+        "width": 60,
+        "height": 16
+      },
+      "kind": "9-slice",
+      "insets": {
+        "top": 4,
+        "leading": 4,
+        "bottom": 4,
+        "trailing": 4
+      },
+      "useOnToday": "Upper trailing status badge on each dose card. Tint for the status and size to its live label."
+    },
+    {
+      "name": "bottle-amber",
+      "appearance": "day",
+      "file": "day/bottle-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a amber oral medication bottle when no photo is available."
+    },
+    {
+      "name": "bottle-cobalt",
+      "appearance": "day",
+      "file": "day/bottle-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a cobalt oral medication bottle when no photo is available."
+    },
+    {
+      "name": "bottle-plum",
+      "appearance": "day",
+      "file": "day/bottle-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a plum oral medication bottle when no photo is available."
+    },
+    {
+      "name": "bottle-green",
+      "appearance": "day",
+      "file": "day/bottle-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a green oral medication bottle when no photo is available."
+    },
+    {
+      "name": "vial-amber",
+      "appearance": "day",
+      "file": "day/vial-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a amber injection vial when no photo is available."
+    },
+    {
+      "name": "vial-cobalt",
+      "appearance": "day",
+      "file": "day/vial-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a cobalt injection vial when no photo is available."
+    },
+    {
+      "name": "vial-plum",
+      "appearance": "day",
+      "file": "day/vial-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a plum injection vial when no photo is available."
+    },
+    {
+      "name": "vial-green",
+      "appearance": "day",
+      "file": "day/vial-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a green injection vial when no photo is available."
+    },
+    {
+      "name": "page-ground",
+      "appearance": "night",
+      "file": "night/page-ground@3x.png",
+      "sizeInPoints": {
+        "width": 100,
+        "height": 100
+      },
+      "kind": "tile",
+      "insets": null,
+      "useOnToday": "Today page margins. Feather to the solid page colour below headings and the status bar."
+    },
+    {
+      "name": "top-moulding",
+      "appearance": "night",
+      "file": "night/top-moulding@3x.png",
+      "sizeInPoints": {
+        "width": 402,
+        "height": 6
+      },
+      "kind": "3-slice",
+      "insets": {
+        "top": 0,
+        "leading": 6,
+        "bottom": 0,
+        "trailing": 6
+      },
+      "useOnToday": "Page-wide mahogany lip above the status row. Keep the height fixed."
+    },
+    {
+      "name": "label-holder",
+      "appearance": "night",
+      "file": "night/label-holder@3x.png",
+      "sizeInPoints": {
+        "width": 370,
+        "height": 200
+      },
+      "kind": "9-slice",
+      "insets": {
+        "top": 12,
+        "leading": 12,
+        "bottom": 12,
+        "trailing": 12
+      },
+      "useOnToday": "Every Today dose card, including continuation cards. Reserve 16 pt of inner padding."
+    },
+    {
+      "name": "section-tab",
+      "appearance": "night",
+      "file": "night/section-tab@3x.png",
+      "sizeInPoints": {
+        "width": 76,
+        "height": 16
+      },
+      "kind": "3-slice",
+      "insets": {
+        "top": 0,
+        "leading": 11,
+        "bottom": 0,
+        "trailing": 11
+      },
+      "useOnToday": "First dose card of each section only. Center horizontally, 7 pt above the holder top."
+    },
+    {
+      "name": "title-sprig",
+      "appearance": "night",
+      "file": "night/title-sprig@3x.png",
+      "sizeInPoints": {
+        "width": 47,
+        "height": 37
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Immediately to the right of the live Iowan Old Style Today title."
+    },
+    {
+      "name": "status-tag",
+      "appearance": "night",
+      "file": "night/status-tag@3x.png",
+      "sizeInPoints": {
+        "width": 60,
+        "height": 16
+      },
+      "kind": "9-slice",
+      "insets": {
+        "top": 4,
+        "leading": 4,
+        "bottom": 4,
+        "trailing": 4
+      },
+      "useOnToday": "Upper trailing status badge on each dose card. Tint for the status and size to its live label."
+    },
+    {
+      "name": "bottle-amber",
+      "appearance": "night",
+      "file": "night/bottle-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a amber oral medication bottle when no photo is available."
+    },
+    {
+      "name": "bottle-cobalt",
+      "appearance": "night",
+      "file": "night/bottle-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a cobalt oral medication bottle when no photo is available."
+    },
+    {
+      "name": "bottle-plum",
+      "appearance": "night",
+      "file": "night/bottle-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a plum oral medication bottle when no photo is available."
+    },
+    {
+      "name": "bottle-green",
+      "appearance": "night",
+      "file": "night/bottle-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a green oral medication bottle when no photo is available."
+    },
+    {
+      "name": "vial-amber",
+      "appearance": "night",
+      "file": "night/vial-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a amber injection vial when no photo is available."
+    },
+    {
+      "name": "vial-cobalt",
+      "appearance": "night",
+      "file": "night/vial-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a cobalt injection vial when no photo is available."
+    },
+    {
+      "name": "vial-plum",
+      "appearance": "night",
+      "file": "night/vial-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a plum injection vial when no photo is available."
+    },
+    {
+      "name": "vial-green",
+      "appearance": "night",
+      "file": "night/vial-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a green injection vial when no photo is available."
+    },
+    {
+      "name": "tablets-amber",
+      "appearance": "day",
+      "file": "day/tablets-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in amber when no photo is available."
+    },
+    {
+      "name": "tablets-cobalt",
+      "appearance": "day",
+      "file": "day/tablets-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in cobalt when no photo is available."
+    },
+    {
+      "name": "tablets-plum",
+      "appearance": "day",
+      "file": "day/tablets-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in plum when no photo is available."
+    },
+    {
+      "name": "tablets-green",
+      "appearance": "day",
+      "file": "day/tablets-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in green when no photo is available."
+    },
+    {
+      "name": "tablets-white",
+      "appearance": "day",
+      "file": "day/tablets-white@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in white when no photo is available."
+    },
+    {
+      "name": "capsules-amber",
+      "appearance": "day",
+      "file": "day/capsules-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in amber when no photo is available."
+    },
+    {
+      "name": "capsules-cobalt",
+      "appearance": "day",
+      "file": "day/capsules-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in cobalt when no photo is available."
+    },
+    {
+      "name": "capsules-plum",
+      "appearance": "day",
+      "file": "day/capsules-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in plum when no photo is available."
+    },
+    {
+      "name": "capsules-green",
+      "appearance": "day",
+      "file": "day/capsules-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in green when no photo is available."
+    },
+    {
+      "name": "capsules-white",
+      "appearance": "day",
+      "file": "day/capsules-white@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in white when no photo is available."
+    },
+    {
+      "name": "powder-amber",
+      "appearance": "day",
+      "file": "day/powder-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in amber when no photo is available."
+    },
+    {
+      "name": "powder-cobalt",
+      "appearance": "day",
+      "file": "day/powder-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in cobalt when no photo is available."
+    },
+    {
+      "name": "powder-plum",
+      "appearance": "day",
+      "file": "day/powder-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in plum when no photo is available."
+    },
+    {
+      "name": "powder-green",
+      "appearance": "day",
+      "file": "day/powder-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in green when no photo is available."
+    },
+    {
+      "name": "syringe-amber",
+      "appearance": "day",
+      "file": "day/syringe-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in amber when no photo is available."
+    },
+    {
+      "name": "syringe-cobalt",
+      "appearance": "day",
+      "file": "day/syringe-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in cobalt when no photo is available."
+    },
+    {
+      "name": "syringe-plum",
+      "appearance": "day",
+      "file": "day/syringe-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in plum when no photo is available."
+    },
+    {
+      "name": "syringe-green",
+      "appearance": "day",
+      "file": "day/syringe-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in green when no photo is available."
+    },
+    {
+      "name": "tincture-amber",
+      "appearance": "day",
+      "file": "day/tincture-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in amber when no photo is available."
+    },
+    {
+      "name": "tincture-cobalt",
+      "appearance": "day",
+      "file": "day/tincture-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in cobalt when no photo is available."
+    },
+    {
+      "name": "tincture-plum",
+      "appearance": "day",
+      "file": "day/tincture-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in plum when no photo is available."
+    },
+    {
+      "name": "tincture-green",
+      "appearance": "day",
+      "file": "day/tincture-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in green when no photo is available."
+    },
+    {
+      "name": "ointment-amber",
+      "appearance": "day",
+      "file": "day/ointment-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in amber when no photo is available."
+    },
+    {
+      "name": "ointment-cobalt",
+      "appearance": "day",
+      "file": "day/ointment-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in cobalt when no photo is available."
+    },
+    {
+      "name": "ointment-plum",
+      "appearance": "day",
+      "file": "day/ointment-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in plum when no photo is available."
+    },
+    {
+      "name": "ointment-green",
+      "appearance": "day",
+      "file": "day/ointment-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in green when no photo is available."
+    },
+    {
+      "name": "pen-amber",
+      "appearance": "day",
+      "file": "day/pen-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in amber when no photo is available."
+    },
+    {
+      "name": "pen-cobalt",
+      "appearance": "day",
+      "file": "day/pen-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in cobalt when no photo is available."
+    },
+    {
+      "name": "pen-plum",
+      "appearance": "day",
+      "file": "day/pen-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in plum when no photo is available."
+    },
+    {
+      "name": "pen-green",
+      "appearance": "day",
+      "file": "day/pen-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in green when no photo is available."
+    },
+    {
+      "name": "tablets-amber",
+      "appearance": "night",
+      "file": "night/tablets-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in amber when no photo is available."
+    },
+    {
+      "name": "tablets-cobalt",
+      "appearance": "night",
+      "file": "night/tablets-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in cobalt when no photo is available."
+    },
+    {
+      "name": "tablets-plum",
+      "appearance": "night",
+      "file": "night/tablets-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in plum when no photo is available."
+    },
+    {
+      "name": "tablets-green",
+      "appearance": "night",
+      "file": "night/tablets-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in green when no photo is available."
+    },
+    {
+      "name": "tablets-white",
+      "appearance": "night",
+      "file": "night/tablets-white@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for tablets on folded glassine in white when no photo is available."
+    },
+    {
+      "name": "capsules-amber",
+      "appearance": "night",
+      "file": "night/capsules-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in amber when no photo is available."
+    },
+    {
+      "name": "capsules-cobalt",
+      "appearance": "night",
+      "file": "night/capsules-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in cobalt when no photo is available."
+    },
+    {
+      "name": "capsules-plum",
+      "appearance": "night",
+      "file": "night/capsules-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in plum when no photo is available."
+    },
+    {
+      "name": "capsules-green",
+      "appearance": "night",
+      "file": "night/capsules-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in green when no photo is available."
+    },
+    {
+      "name": "capsules-white",
+      "appearance": "night",
+      "file": "night/capsules-white@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for capsules on folded glassine in white when no photo is available."
+    },
+    {
+      "name": "powder-amber",
+      "appearance": "night",
+      "file": "night/powder-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in amber when no photo is available."
+    },
+    {
+      "name": "powder-cobalt",
+      "appearance": "night",
+      "file": "night/powder-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in cobalt when no photo is available."
+    },
+    {
+      "name": "powder-plum",
+      "appearance": "night",
+      "file": "night/powder-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in plum when no photo is available."
+    },
+    {
+      "name": "powder-green",
+      "appearance": "night",
+      "file": "night/powder-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a corked powder jar in green when no photo is available."
+    },
+    {
+      "name": "syringe-amber",
+      "appearance": "night",
+      "file": "night/syringe-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in amber when no photo is available."
+    },
+    {
+      "name": "syringe-cobalt",
+      "appearance": "night",
+      "file": "night/syringe-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in cobalt when no photo is available."
+    },
+    {
+      "name": "syringe-plum",
+      "appearance": "night",
+      "file": "night/syringe-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in plum when no photo is available."
+    },
+    {
+      "name": "syringe-green",
+      "appearance": "night",
+      "file": "night/syringe-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a glass-and-brass syringe in green when no photo is available."
+    },
+    {
+      "name": "tincture-amber",
+      "appearance": "night",
+      "file": "night/tincture-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in amber when no photo is available."
+    },
+    {
+      "name": "tincture-cobalt",
+      "appearance": "night",
+      "file": "night/tincture-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in cobalt when no photo is available."
+    },
+    {
+      "name": "tincture-plum",
+      "appearance": "night",
+      "file": "night/tincture-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in plum when no photo is available."
+    },
+    {
+      "name": "tincture-green",
+      "appearance": "night",
+      "file": "night/tincture-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a tincture dropper bottle in green when no photo is available."
+    },
+    {
+      "name": "ointment-amber",
+      "appearance": "night",
+      "file": "night/ointment-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in amber when no photo is available."
+    },
+    {
+      "name": "ointment-cobalt",
+      "appearance": "night",
+      "file": "night/ointment-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in cobalt when no photo is available."
+    },
+    {
+      "name": "ointment-plum",
+      "appearance": "night",
+      "file": "night/ointment-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in plum when no photo is available."
+    },
+    {
+      "name": "ointment-green",
+      "appearance": "night",
+      "file": "night/ointment-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a lidded ointment pot in green when no photo is available."
+    },
+    {
+      "name": "pen-amber",
+      "appearance": "night",
+      "file": "night/pen-amber@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in amber when no photo is available."
+    },
+    {
+      "name": "pen-cobalt",
+      "appearance": "night",
+      "file": "night/pen-cobalt@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in cobalt when no photo is available."
+    },
+    {
+      "name": "pen-plum",
+      "appearance": "night",
+      "file": "night/pen-plum@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in plum when no photo is available."
+    },
+    {
+      "name": "pen-green",
+      "appearance": "night",
+      "file": "night/pen-green@3x.png",
+      "sizeInPoints": {
+        "width": 44,
+        "height": 44
+      },
+      "kind": "fixed",
+      "insets": null,
+      "useOnToday": "Leading medication artwork slot for a capped injector pen in green when no photo is available."
+    }
+  ]
+}

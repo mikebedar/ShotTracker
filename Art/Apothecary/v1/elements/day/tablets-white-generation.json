@@ -1,0 +1,18 @@
+{
+  "tool": "image_gen",
+  "prompt": "ShotTracker, Victorian apothecary medication artwork, day tablets-white. A single isolated, carefully modelled miniature for a 44 × 44 pt dose-card slot (132 × 132 px final). Images 1–2 are the approved day and night Today boards, 3–4 the light and dark app icons for materials and light, 5 the existing amber bottle cutouts at native resolution (day on the left, night on the right). Match the day bottle's treatment and the day board's lighting. Paint only the following subject, fully visible and centred, with a similar visual weight and a 23–40 pt silhouette.\nThree round, thick matte compressed tablets, one with a single clean score across its face. Slightly overlap them on a small folded square of translucent ivory waxed glassine, with one doubled edge, seen from a little above. Keep the paper only just wider than the tablets. Colour of tablets: chalk white, distinct from the warm paper.\nGentle warm daylight from top left, ivory paper reflections and rolled brass. One short soft translucent contact shadow immediately below and a little to the right. Genuine transparent RGBA everywhere else. Tight coherent silhouette and clear material highlights for small size. No ground, backdrop, checkerboard, borders, extra props, lettering, numbers, text, emblems, skulls, poison imagery, blood, drips, droplets or red crosses.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png",
+    "bottle-amber@3x.png",
+    "../night/bottle-amber@3x.png"
+  ],
+  "path": "tablets-white@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24ca9-8de1-7252-9ae7-3a46a670137b/exec-e9c3aec5-cc0f-4b1b-bcb1-c51c448978a6.png",
+    "reference_layout": "The two original amber cutouts form a single 264 × 132 px reference, day at (0, 0) and night at (132, 0).",
+    "finishing": "Fitted the painted silhouette to the 44 pt slot with its generated alpha. Tapered distant shadow to keep contact local."
+  }
+}

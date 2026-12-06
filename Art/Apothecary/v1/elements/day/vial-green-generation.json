@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: ShotTracker UI element, Victorian apothecary, vial-green.\nReferences: image 1 approved Today day, image 2 approved Today night, images 3–4 app icons for materials and light. Render only the isolated element, matching the day storyboard. Art direction v1.\nCanvas and protected areas: 132×132 px final. Single small green colored transparent glass injection vial with low cylindrical crimped satin-metal cap and a visible flat rubber septum on top, short neck; cap is sealed and flat. Match compact straight-sided cylindrical body with rounded shoulders, weighted glass heel, and straight-on slightly elevated view of the bottle at upper left of first dose card. Glass silhouette width 23pt and height 41pt. Front has a completely BLANK unruled warm ivory rectangular paper label. green glass at sides and bottom. One short soft translucent contact shadow immediately below and slightly right of foot, all else true transparent. Single vessel only, center upright, fully visible. Match scale, camera and material of reference, no props.\nAppearance: day, gentle warm daylight. Light from the top left. Genuine transparent RGBA outside fully isolated silhouette and any short soft shadow, all sides uncropped, no background, no checkerboard. No text, letters, numbers, emblems, skulls, poison, blood, red crosses, screws, double borders or bright outlines. No UI or other items.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+  ],
+  "path": "vial-green@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-cd7bd018-77c3-422c-a3da-ba6beaef53f8.png",
+    "finishing": "Fitted the opaque vessel and its generated translucent foot shadow together into the 44 pt artwork slot."
+  }
+}

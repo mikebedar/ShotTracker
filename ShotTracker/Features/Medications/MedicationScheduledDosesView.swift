@@ -97,8 +97,10 @@ struct MedicationScheduledDosesView: View {
                         }
                     }
                 }
+                .listRowGrounds()
             }
         }
+        .paneBackground()
         .navigationTitle("Scheduled")
         .feedback(feedbackPulse)
     }

@@ -33,7 +33,9 @@ final class ScreenshotTourUITests: XCTestCase {
 
     @MainActor
     func testTour() throws {
-        let app = XCUIApplication.launchedForTesting(seedDemoData: true)
+        // SCREENSHOT_APPEARANCE=light|dark shoots the tour in one appearance (Atelier's transient override).
+        let appearance = ProcessInfo.processInfo.environment["SCREENSHOT_APPEARANCE"].map { ["-atelierAppearance", $0] } ?? []
+        let app = XCUIApplication.launchedForTesting(seedDemoData: true, arguments: appearance)
         let suffix = ProcessInfo.processInfo.environment["SCREENSHOT_SUFFIX"] ?? ""
         func shot(_ name: String) { shoot(app, name + suffix) }
 
@@ -99,6 +101,32 @@ final class ScreenshotTourUITests: XCTestCase {
             shot("13-add-lookup")
         }
         app.buttons["Cancel"].tap()
+
+        // The guided Add flow, one shot a step: a looked-up oral match (stubbed), then Continue with each
+        // step's defaults (picking the first option where a step waits for one) up to the review.
+        app.buttons["button.addMedication"].tap()
+        let wizardName = app.textFields.firstMatch
+        if wizardName.waitForExistence(timeout: 10) {
+            wizardName.tap()
+            wizardName.typeText("Metformin")
+            _ = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Oral'")).firstMatch.waitForExistence(timeout: 10)
+            shot("13b-wizard-01")
+            app.buttons.matching(NSPredicate(format: "label CONTAINS 'Oral'")).firstMatch.tap()
+            let next = app.buttons["button.wizardContinue"]
+            for step in 2...12 {
+                guard next.waitForExistence(timeout: 5) else { break }
+                if !next.isEnabled {
+                    let option = app.buttons.matching(NSPredicate(format: "identifier CONTAINS '.option.'")).firstMatch
+                    if option.exists { option.tap() }
+                }
+                let wasReview = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'How this schedule works'")).firstMatch.exists
+                if wasReview { break }
+                next.tap()
+                sleep(1)
+                shot(String(format: "13b-wizard-%02d", step))
+            }
+            app.buttons["Cancel"].firstMatch.tap()
+        }
 
         app.tab("tab.history").tap()
         sleep(1)

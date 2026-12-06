@@ -67,11 +67,13 @@ struct MedicationDetailView: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel(accessibilitySummary)
             }
+            .listRowGrounds()
 
             if let regimen, ZonedTimeFormatter(home: regimen.homeTimeZone).differs(at: .now) {
                 Section {
                     homeTimeZoneNote(for: regimen.homeTimeZone)
                 }
+                .listRowGrounds()
             }
 
             if medication.isTrackingSupply, let unitLabel = medication.supplyUnitLabel {
@@ -94,6 +96,7 @@ struct MedicationDetailView: View {
                         isPresentingRefill = true
                     }
                 }
+                .listRowGrounds()
             }
 
             Section {
@@ -115,6 +118,7 @@ struct MedicationDetailView: View {
                     }
                 }
             }
+            .listRowGrounds()
 
             if let regimen {
                 Section(String(localized: "How this schedule works", comment: "Detail: the schedule summary's heading")) {
@@ -124,6 +128,7 @@ struct MedicationDetailView: View {
                     ))
                     .padding(.vertical, Theme.Spacing.s1)
                 }
+                .listRowGrounds()
             }
 
             Section {
@@ -132,7 +137,9 @@ struct MedicationDetailView: View {
                 }
                 .accessibilityIdentifier(AccessibilityID.deleteMedicationButton)
             }
+            .listRowGrounds()
         }
+        .paneBackground()
         .navigationTitle("Details")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -145,6 +152,7 @@ struct MedicationDetailView: View {
             NavigationStack {
                 EditMedicationView(medication: medication)
             }
+            .sheetGround()
         }
         .sheet(isPresented: $isPresentingRefill) {
             RefillSheet(defaultQuantity: medication.unitsPerContainer ?? 0,
@@ -152,6 +160,7 @@ struct MedicationDetailView: View {
                         containerNoun: medication.kind.containerNoun) { quantity in
                 logRefill(quantity)
             }
+            .sheetGround()
         }
         .feedback(feedbackPulse)
     }

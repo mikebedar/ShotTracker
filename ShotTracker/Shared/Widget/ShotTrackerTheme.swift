@@ -30,9 +30,11 @@ nonisolated enum ShotTrackerTheme {
             $0.colors.surface.sunken = .hex(light: "#EFEAE0", dark: "#110F0B")
             $0.colors.surface.overlay = .hex(light: "#FFFDFA", dark: "#2C2922")
             $0.colors.content.primary = .hex(light: "#2B261B", dark: "#F4F1EC")
-            $0.colors.content.secondary = .hex(light: "#686358", dark: "#BBB7AF")
+            // Light was #686358: Atelier 0.7.0's `.strict` also reads it on the selected and tinted grounds (4.07–4.47:1).
+            $0.colors.content.secondary = .hex(light: "#5B564C", dark: "#BBB7AF")
             // Light was #908C82 (3.1:1): Atelier 0.5.2's `.strict` asks 4.5:1 of metadata text.
-            $0.colors.content.tertiary = .hex(light: "#726F67", dark: "#838078")
+            // Dark was #838078: 4.1:1 on the raised card, which 0.7.0's `.strict` now checks.
+            $0.colors.content.tertiary = .hex(light: "#726F67", dark: "#8F8B83")
             $0.colors.border.subtle = .hex(light: "#DDD9D0", dark: "#403D35")
             // Darker than the old #BBB7AE / #5C584E (1.9:1 and 2.6:1 on the ground): a strong border is a UI colour, 3:1.
             $0.colors.border.strong = .hex(light: "#8F8A80", dark: "#6E6A60")
@@ -47,11 +49,66 @@ nonisolated enum ShotTrackerTheme {
         return warm.with(brand: brand)
     }()
 
-    /// What the theme picker offers: ShotTracker's own first, then Atelier's.
-    static let themes: [AtelierTheme.Theme] = [theme] + AtelierTheme.Theme.builtIn
+    static let apothecaryID = "apothecary"
 
-    /// A fresh install: ShotTracker's theme, everything else following the system.
-    static let defaults = ThemePreferences(themeID: id)
+    /// The apothecary's tincture: the purple liquid in the app icon's syringe, a shade redder and deeper than `brand`.
+    static let apothecaryBrand = ColorValue(hex: "#6A3F7E")
+
+    /// The Victorian apothecary (decided 2026-12-06, `Documentation/Apothecary-Revamp-Plan.md`): ivory label paper on
+    /// linen by day, aubergine card on plum felt by night (`Documentation/Apothecary-Art-Direction.md`, palette sampled
+    /// from the concept art), titles in Iowan Old Style (built into iOS; body text stays SF Pro), label-like radii,
+    /// brass strong borders, paper grain on cards. Status tones are the apothecary's inks: oxblood, lamp amber,
+    /// apothecary green, cobalt. The artwork (brass label holders, drawers, vessels) is drawn by the app's views
+    /// under this theme; the theme itself is colours, type and surfaces, so the widget gets it too.
+    static let apothecary: AtelierTheme.Theme = {
+        let generated = AtelierTheme.Theme.generated(from: apothecaryBrand, name: "Apothecary", id: apothecaryID)
+        let paper = generated.with {
+            $0.summary = "Ivory label paper and brass by day, plum felt by lamplight; Iowan Old Style titles."
+            $0.typography.family = FontFamily(display: "Iowan Old Style")
+            $0.typography.displayDesign = .serif
+            $0.radii.card = 12
+            $0.radii.control = 9
+            $0.surfaces.texture = .paper
+            $0.colors.surface.base = .hex(light: "#F2E3CF", dark: "#1E0E16")
+            $0.colors.surface.raised = .hex(light: "#FBF2E4", dark: "#2E1722")
+            $0.colors.surface.subtle = .hex(light: "#EFDFC8", dark: "#3A2130")
+            $0.colors.surface.sunken = .hex(light: "#E7D4BB", dark: "#14080E")
+            $0.colors.surface.overlay = .hex(light: "#FBF2E4", dark: "#34202B")
+            $0.colors.content.primary = .hex(light: "#2E1A22", dark: "#F4E4CD")
+            $0.colors.content.secondary = .hex(light: "#5C4448", dark: "#D2BBA2")
+            $0.colors.content.tertiary = .hex(light: "#665049", dark: "#B09A88")
+            $0.colors.content.placeholder = .hex(light: "#665049", dark: "#B09A88")
+            $0.colors.border.subtle = .hex(light: "#D8C3A8", dark: "#4A3040")
+            $0.colors.border.strong = .hex(light: "#8A6A45", dark: "#A8834F")
+            // Tone text a step darker than its fill in light: it sits on the tone's tint over the paper (`.strict`, 4.5:1).
+            $0.colors.tones[.danger] = ToneColors(base: .hex(light: "#9B2C24", dark: "#E8857A"),
+                                                  content: .hex(light: "#80221B", dark: "#E8857A"))
+            $0.colors.tones[.warning] = ToneColors(base: .hex(light: "#8A5A00", dark: "#E6AE55"),
+                                                   content: .hex(light: "#674300", dark: "#E6AE55"))
+            $0.colors.tones[.success] = ToneColors(base: .hex(light: "#3E6A36", dark: "#93C285"),
+                                                   content: .hex(light: "#2D5226", dark: "#93C285"))
+            $0.colors.tones[.info] = ToneColors(base: .hex(light: "#2D4A94", dark: "#9DB3EE"))
+            $0.colors.tones[.neutral] = ToneColors(base: .hex(light: "#6B625C", dark: "#B3A99E"),
+                                                   content: .hex(light: "#4E4742", dark: "#B3A99E"))
+            $0.colors.tones[.late] = ToneColors(base: .hex(light: "#00697A", dark: "#5DBAC4"))
+            $0.colors.tones[.snoozed] = ToneColors(base: .hex(light: "#72559A", dark: "#BBA2E3"))
+            // Chart inks (adherence): the tones' pigments, dark enough on the paper, lamplit on the felt.
+            $0.colors.chart = [
+                .hex(light: "#6A3F7E", dark: "#C4A6E0"), .hex(light: "#2D4A94", dark: "#9DB3EE"),
+                .hex(light: "#3E6A36", dark: "#93C285"), .hex(light: "#8A5A00", dark: "#E6AE55"),
+                .hex(light: "#9B2C24", dark: "#E8857A"), .hex(light: "#00697A", dark: "#5DBAC4"),
+                .hex(light: "#7A5C38", dark: "#C9A673"), .hex(light: "#72559A", dark: "#BBA2E3"),
+            ]
+        }
+        // Solve the accent (and its subtle and selected fills) on the paper and the felt.
+        return paper.with(brand: apothecaryBrand)
+    }()
+
+    /// What the theme picker offers: the Apothecary first, ShotTracker's original theme, then Atelier's.
+    static let themes: [AtelierTheme.Theme] = [apothecary, theme] + AtelierTheme.Theme.builtIn
+
+    /// A fresh install (and anyone who never picked a theme): the Apothecary, everything else following the system.
+    static let defaults = ThemePreferences(themeID: apothecaryID)
 
     /// The key under which the app hands the person's `ThemePreferences` (JSON) to the widget, in the App Group's defaults.
     static let widgetPreferencesKey = "atelier.themePreferences"

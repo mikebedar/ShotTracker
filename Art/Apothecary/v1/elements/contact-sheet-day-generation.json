@@ -1,0 +1,40 @@
+{
+  "tool": "Python / Pillow",
+  "prompt": null,
+  "references": [
+    "day/page-ground@3x.png",
+    "day/top-moulding@3x.png",
+    "day/label-holder@3x.png",
+    "day/section-tab@3x.png",
+    "day/title-sprig@3x.png",
+    "day/status-tag@3x.png",
+    "day/bottle-amber@3x.png",
+    "day/bottle-cobalt@3x.png",
+    "day/bottle-plum@3x.png",
+    "day/bottle-green@3x.png",
+    "day/vial-amber@3x.png",
+    "day/vial-cobalt@3x.png",
+    "day/vial-plum@3x.png",
+    "day/vial-green@3x.png"
+  ],
+  "path": "contact-sheet-day.png",
+  "notes": {
+    "composition": "Scripted 3× proof of the finished image_gen paintings on the repeating ground. The 370 × 169 pt holder uses SwiftUI-style cap insets. Captions are typeset for the proof.",
+    "source_image_gen_outputs": {
+      "page-ground": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-9fb5f893-e90c-4d58-912a-eac01ca699d6.png",
+      "top-moulding": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-62692609-0858-4bcd-9bbe-eb0b5ed2b728.png",
+      "label-holder": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-1fbe6d08-47a3-430d-9e3f-740e697ed290.png",
+      "section-tab": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-25b435ad-7cb4-4a5e-ab65-8a80c3ed41bf.png",
+      "title-sprig": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-3e851400-f52d-42bb-bbad-60c62d44ac0d.png",
+      "status-tag": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-3245e332-17a7-46e3-8ce5-5a865a5176c4.png",
+      "bottle-amber": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-45d9604a-6fdb-477f-9671-d1444a7a2740.png",
+      "bottle-cobalt": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-96879da0-6f4a-40fa-8d91-a72937612160.png",
+      "bottle-plum": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-2233ec59-e52b-417c-a0ec-e10dfd4b6b11.png",
+      "bottle-green": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-499e59ec-0191-4a41-8560-efa448b0bb06.png",
+      "vial-amber": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-e3633dd5-370f-4e0c-83f8-dedd44ed46bc.png",
+      "vial-cobalt": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-9a92d426-e60f-4a31-a85e-13e839894b0f.png",
+      "vial-plum": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-dfd1aee0-846e-4b5d-9941-3db5b808a3b6.png",
+      "vial-green": "/Users/bedar/.codex/generated_images/01a24c95-0962-7de0-9a4b-03981d79ae46/exec-cd7bd018-77c3-422c-a3da-ba6beaef53f8.png"
+    }
+  }
+}

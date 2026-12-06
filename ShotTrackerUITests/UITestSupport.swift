@@ -69,10 +69,21 @@ extension XCUIApplication {
 
     func scrollUntilHittable(_ element: XCUIElement, maxSwipes: Int = 10) -> Bool {
         for _ in 0..<maxSwipes {
-            if element.exists && element.isHittable { return true }
+            if isClear(element) { return true }
             // Slow swipes: a fast one flings a Form past rows it never builds.
             swipeUp(velocity: .slow)
         }
-        return element.exists && element.isHittable
+        return isClear(element)
+    }
+
+    /// Hittable and not under the floating tab bar. XCUITest calls a button hittable while half of it is under the
+    /// tab bar and then taps its centre, inside the bar: Today's Snooze at the bottom edge recorded a Take that way
+    /// (2026-12-06, Metformin's action bar at y 771–815 under a bar starting at 791).
+    private func isClear(_ element: XCUIElement) -> Bool {
+        guard element.exists, element.isHittable else { return false }
+        // Under a sheet the tab bar still exists but isn't hittable; the sheet's own bottom bar may sit lower.
+        let tabBar = tabBars.firstMatch
+        guard tabBar.exists, tabBar.isHittable else { return true }
+        return element.frame.maxY <= tabBar.frame.minY
     }
 }

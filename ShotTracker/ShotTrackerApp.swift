@@ -14,7 +14,7 @@ import UserNotifications
 struct ShotTrackerApp: App {
     @State private var dependencies = AppDependencies.shared
     /// Theme, accent, light/dark, text size, motion and haptics (Settings → Appearance).
-    @State private var appearance = AppAppearance.makePreferences()
+    @State private var appearance: AtelierPreferences
 
     /// Kept alive for the app's lifetime — the notification center holds its delegate weakly.
     private let notificationActionHandler = NotificationActionHandler()
@@ -28,6 +28,10 @@ struct ShotTrackerApp: App {
     }()
 
     init() {
+        let appearance = AppAppearance.makePreferences()
+        _appearance = State(initialValue: appearance)
+        // Before any navigation bar exists: titles in the theme's display family (Iowan under the Apothecary).
+        NavigationTitleStyle.apply(appearance.theme)
         // `-deviceTimeZone <id>` (Debug): pretend the device is in another zone, before
         // anything reads the clock.
         LaunchOptions.applyDeviceTimeZoneOverride()
@@ -46,7 +50,11 @@ struct ShotTrackerApp: App {
                 // Outermost: the theme every view and component reads.
                 .atelierPreferences(appearance)
                 .task { AppAppearance.publishToWidget(appearance.values) }
-                .onChange(of: appearance.values) { _, values in AppAppearance.publishToWidget(values) }
+                .onChange(of: appearance.values) { _, values in
+                    AppAppearance.publishToWidget(values)
+                    NavigationTitleStyle.apply(appearance.theme)
+                    NavigationTitleStyle.refreshVisibleBars()
+                }
                 // UI tests get a throwaway suite for @AppStorage too (Today's list/calendar mode).
                 .defaultAppStorage(LaunchOptions.defaults)
         }

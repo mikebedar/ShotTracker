@@ -26,6 +26,8 @@ enum MedicationSaving {
         medication.isActive = true
         medication.kind = draft.kind
         medication.takeWithFood = draft.takeWithFood
+        // A vessel that belongs to another kind (a syringe on a pill switched to oral) falls back to the kind's default.
+        medication.vesselRaw = draft.vessel.flatMap { MedicationVessel.choices(for: draft.kind).contains($0) ? $0.rawValue : nil }
         medication.timeSensitiveNotifications = draft.timeSensitiveOverride
         medication.selectedStrengthAndForm = draft.selectedStrengthAndForm
         medication.drugLabelInfo = draft.drugLabelInfo

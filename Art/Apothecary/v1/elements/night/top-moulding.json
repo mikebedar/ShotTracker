@@ -1,0 +1,14 @@
+{
+  "kind": "3-slice",
+  "sizeInPoints": {
+    "width": 402,
+    "height": 6
+  },
+  "insets": {
+    "top": 0,
+    "leading": 6,
+    "bottom": 0,
+    "trailing": 6
+  },
+  "resizingMode": "tile"
+}

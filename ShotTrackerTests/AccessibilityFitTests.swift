@@ -44,13 +44,16 @@ struct AccessibilityFitTests {
 
     private func check(_ name: String, _ view: some View) -> [String] {
         var failures: [String] = []
-        for width in Self.widths {
-            for variant in Self.variants {
-                let report = LayoutProbe.accessibilityFit(
-                    of: view.padding(.l).atelierTheme(ShotTrackerTheme.theme),
-                    width: width, variant: variant
-                )
-                if !report.passed { failures.append("\(name) @ \(width) \(variant): \(report)") }
+        // Both of ShotTracker's themes: the Apothecary's Iowan Old Style titles run wider than SF Rounded.
+        for theme in [ShotTrackerTheme.apothecary, ShotTrackerTheme.theme] {
+            for width in Self.widths {
+                for variant in Self.variants {
+                    let report = LayoutProbe.accessibilityFit(
+                        of: view.padding(.l).atelierTheme(theme),
+                        width: width, variant: variant
+                    )
+                    if !report.passed { failures.append("\(name) [\(theme.id)] @ \(width) \(variant): \(report)") }
+                }
             }
         }
         return failures

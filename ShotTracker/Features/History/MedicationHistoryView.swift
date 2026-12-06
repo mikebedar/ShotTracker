@@ -87,6 +87,7 @@ struct MedicationHistoryView: View {
                     if adherence.adherencePercent != nil {
                         Section {
                             adherenceCard
+                                .listRowGrounds()
                         }
                     }
 
@@ -94,6 +95,7 @@ struct MedicationHistoryView: View {
                         Section {
                             ForEach(group.events) { event in
                                 DoseEventRow(event: event)
+                                    .listRowGrounds()
                             }
                         } header: {
                             Text(group.month.formatted(.dateTime.month(.wide).year()))
@@ -101,6 +103,7 @@ struct MedicationHistoryView: View {
                     }
                 }
             }
+            .paneBackground()
             .navigationTitle("History")
             .toolbar {
                 if !events.isEmpty {

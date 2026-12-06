@@ -1,0 +1,414 @@
+[
+  {
+    "file": "today-light.png",
+    "guide": "guides/today-light.guide.png",
+    "references": [
+      "guides/today-light.guide.png",
+      "../../../Concept/2026-12-06-apothecary/today-light.png",
+      "../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png"
+    ],
+    "prompt": "Style-transfer. Precision UI storyboard for ShotTracker, Today / daylight. EDIT the first image, the real iPhone screenshot. Match its VERY TALL 1206×2622 full-bleed portrait aspect ratio and preserve the guide's pixel geometry exactly. This must look like a finished shipping app, readable when reduced to 402×874 points. Reference 2 gives only the rich Victorian dispensary materials, reference 3 gives optical glass and lighting. Do not adopt their layout, date, lettering, syringe, extra drugs, toast, footer, hardware or logos.\n\nTrace the first image. The following is a coordinate map in POINTS at 402×874, origin top left. Use the whole portrait canvas. Preserve negative space. System status time 12:27, status indicators, icon-only list/calendar switch at (141,61) size 120×48, left selected. \"Today\" large left at (16,123), ink extends to y158. Add one finely engraved small botanical sprig immediately to its right. Header at (16,187): warning triangle, \"Overdue\" and count 2. First card rect (16,223,370,169), second (16,405,370,210), third (16,679,370,continuing off bottom). Section heading \"Take Now\" and count 1 at (16,643). Keep each heading separate in its existing position. Each holder ALSO has a very shallow centered top tab let into its rim, lettered in small caps \"Overdue\", \"Overdue\", \"Take Now\" in sequence. These quiet tabs fit the existing padding without moving the card contents. No other duplicate text.\n\nCard 1: within the original 44pt avatar square at (32,240) paint a stoppered amber glass bottle, blank paper label, softly reflected light. \"Prednisone\" at x88 y240; top-right paper badge \"Overdue\"; below name \"prednisone 10 mg\"; capsule icon then \"Morning · anytime by\" on one line and \"12:00 PM\" on the next, at x113. Exactly three pills at x32,147,263, widths 107pt height 44pt, y332. Checkmark + \"Take\", moon + \"Snooze\", circled minus + \"Skip\".\nCard 2: cobalt glass bottle in avatar slot (32,421,44,44); \"Lisinopril\" at (88,423); \"Overdue\" at right; \"lisinopril 10 mg\"; capsule icon + \"At 10:27 AM\". Same buttons y493. Hairline y550. Short remaining supply meter then \"7 tablets left\" at (96,562); warning symbol + \"Running low\" on its OWN next line at (32,585). Keep the guide's two-line warning.\nCard 3: muted plum glass bottle in avatar slot at (32,695,44,44), ready for a green variant later. \"Metformin\" at x88 y697, \"Due\" badge at right; \"metformin 500 mg\"; capsule + \"Morning · anytime by 2:27 PM\"; fork and knife + \"Take with food\". Exactly as in guide, buttons y787 partly covered by floating tab bar at (20,791,362,62), then supply meter and \"28 tablets left\" partially obscured by home indicator at bottom. Keep all four native tab icons (calendar grid, capsules, history arrow, gear) and labels Today / Medications / History / Settings. Keep the tinted translucent frosted-glass native floating capsule with the ghost of lower buttons underneath.\n\nMaterials: warm ivory linen #F2E3CF in exposed margins, buttery label paper #FBF2E4, iron-gall ink #2E1A22 and secondary #5C4448, antique brass #8A6A45. A thin continuous polished mahogany moulding confined to the uppermost 5pt of the screen. Each card set into a dimensional, finely worked brass label holder with a single slim rolled edge, a quiet highlight and simple clipped corners. Subtle engraved paper status tags. Bottles have colored glass bodies, tiny thick rims, cut stoppers, clean blank paper labels. Light from upper left with short shadows. No pictures or lettering on bottle labels. Tactile material richness at the edges, fully SOLID clear areas behind all text, even the section headers and title. Iowan Old Style mixed case for Today, headers and drug names. All other lettering real SF Pro sans, weights and point sizes match guide. Take is a solid oxblood capsule on overdue cards and plum on the due card. Snooze/Skip outlined paper pills. No texture beneath text, heavy double rims, multiple screws, skulls, drips, poison symbols, red crosses, phone frame, outside margin or additional copy. Preserve the first screenshot's composition and occlusion.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-f8559a75-8a6f-4b7d-b1b6-313124c3b013.png",
+        "pixels": [
+          784,
+          2007
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-f8559a75-8a6f-4b7d-b1b6-313124c3b013.png",
+          "guides/today-light.guide.png",
+          "../../../Concept/2026-12-06-apothecary/today-light.png",
+          "../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png"
+        ],
+        "prompt": "Prepare clean, unlettered artwork for the exact UI storyboard in reference 1, the painted ShotTracker Today day screen. References 2, 3 and 4 are the original real screenshot, approved concept and app icon. Output a landscape 3:2 material sheet, front view, all isolated pieces in a single column with wide gaps against a uniform flat warm ivory #FBF2E4 background. This sheet will supply the same artwork to three guide-registered cards. Manufacture blank material pieces, no typography or symbols anywhere, no words, no numbers or icons.\nUpper half: ONE long, low, wide brass label holder, with all four clipped corners, similar to reference 1, a tiny raised blank rectangular top tab centered on its upper edge, made for a two-word section name. The interior insert is perfectly uniform flat #FBF2E4 label paper. Use a single fine rolled satin antique brass edge and one narrow soft highlight. No extra rules, ornaments or screws. Frame fills about 90% of image width, 32% of height. Plenty of margin around it, no cropping.\nMiddle row contains, separated and all the same compact size: amber stoppered glass medicine bottle, cobalt stoppered glass medicine bottle, plum stoppered glass medicine bottle, green stoppered glass medicine bottle. Squat bottle silhouettes with deep color and tiny blank ivory unmarked paper labels. Light and short shadows from upper left. Next to these is a single fine horizontal sprig of two delicate blossoms with a few leaves, soft plum ink, botanical engraving in exactly the same style as the first painting.\nLowest row of four separate blank front-on action buttons: one totally flat solid oxblood filled obround lozenge with fully semicircular ends, one identical solid tincture-plum capsule, one thinly outlined ivory paper capsule, one tiny clipped-corner engraved blank paper tag. Keep the action button surfaces absolutely uniform for live text overlay. No gleam on the controls; all beautiful physical detail goes into the bottles, sprig and frame. This is a close-up art sheet with the individual painted items evenly spaced, fully visible and easy to crop. The negative space and every protected text area are flat solid color. No weave and no lettering.",
+        "output": "exec-e4b7b69e-9fef-413b-ad37-39e40a3923ec.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The generated portrait supplied the cloth and mahogany. Scaled crops from the unlettered pass supplied the brass, bottles, sprig, paper tags and pill contours. The guide supplied the native glyphs, meter, status bar, switch and floating glass, at their original coordinates. The new title and rim lettering use Iowan Old Style Bold. All body copy sits on a flat fill. Checked at 50% guide opacity. The saved overlay is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "today-dark.png",
+    "guide": "guides/today-dark.guide.png",
+    "references": [
+      "guides/today-dark.guide.png",
+      "../../../Concept/2026-12-06-apothecary/today-dark.png",
+      "../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+    ],
+    "prompt": "Style-transfer. Precision UI storyboard for ShotTracker, Today / lamplight. EDIT the first image, the real iPhone screenshot. Match its VERY TALL 1206×2622 full-bleed portrait aspect ratio and preserve the guide's pixel geometry exactly. This must look like a finished shipping app, readable when reduced to 402×874 points. Reference 2 gives only the rich Victorian dispensary materials, reference 3 gives optical glass and lighting. Do not adopt their layout, date, lettering, syringe, extra drugs, toast, footer, hardware or logos.\n\nTrace the first image. The following is a coordinate map in POINTS at 402×874, origin top left. Use the whole portrait canvas. Preserve negative space. System status time 12:28, status indicators, icon-only list/calendar switch at (141,61) size 120×48, left selected. \"Today\" large left at (16,123), ink extends to y158. Add one finely engraved small botanical sprig immediately to its right. Header at (16,187): warning triangle, \"Overdue\" and count 2. First card rect (16,223,370,169), second (16,405,370,210), third (16,679,370,continuing off bottom). Section heading \"Take Now\" and count 1 at (16,643). Keep each heading separate in its existing position. Each holder ALSO has a very shallow centered top tab let into its rim, lettered in small caps \"Overdue\", \"Overdue\", \"Take Now\" in sequence. These quiet tabs fit the existing padding without moving the card contents. No other duplicate text.\n\nCard 1: within the original 44pt avatar square at (32,240) paint a stoppered amber glass bottle, blank paper label, softly reflected light. \"Prednisone\" at x88 y240; top-right paper badge \"Overdue\"; below name \"prednisone 10 mg\"; capsule icon then \"Morning · anytime by\" on one line and \"12:00 PM\" on the next, at x113. Exactly three pills at x32,147,263, widths 107pt height 44pt, y332. Checkmark + \"Take\", moon + \"Snooze\", circled minus + \"Skip\".\nCard 2: cobalt glass bottle in avatar slot (32,421,44,44); \"Lisinopril\" at (88,423); \"Overdue\" at right; \"lisinopril 10 mg\"; capsule icon + \"At 10:28 AM\". Same buttons y493. Hairline y550. Short remaining supply meter then \"7 tablets left\" at (96,562); warning symbol + \"Running low\" on its OWN next line at (32,585). Keep the guide's two-line warning.\nCard 3: muted plum glass bottle in avatar slot at (32,695,44,44), ready for a green variant later. \"Metformin\" at x88 y697, \"Due\" badge at right; \"metformin 500 mg\"; capsule + \"Morning · anytime by 2:28 PM\"; fork and knife + \"Take with food\". Exactly as in guide, buttons y787 partly covered by floating tab bar at (20,791,362,62), then supply meter and \"29 tablets left\" partially obscured by home indicator at bottom. Keep all four native tab icons (calendar grid, capsules, history arrow, gear) and labels Today / Medications / History / Settings. Keep the tinted translucent frosted-glass native floating capsule with the ghost of lower buttons underneath.\n\nMaterials: deep plum felt #1E0E16 in exposed margins, solid aubergine label card #2E1722, warm ivory #F4E4CD type, secondary #D2BBA2, smoked antique brass with dim narrow reflections far below text luminance. A thin continuous polished mahogany moulding confined to the uppermost 5pt of the screen. Each card set into a dimensional, finely worked brass label holder with a single slim rolled edge, a quiet highlight and simple clipped corners. Subtle engraved paper status tags. Bottles have colored glass bodies, tiny thick rims, cut stoppers, clean blank paper labels. Light from upper left with short shadows. No pictures or lettering on bottle labels. Tactile material richness at the edges, fully SOLID clear areas behind all text, even the section headers and title. Iowan Old Style mixed case for Today, headers and drug names. All other lettering real SF Pro sans, weights and point sizes match guide. Take is a solid oxblood capsule on overdue cards and plum on the due card. Snooze/Skip outlined paper pills. No texture beneath text, heavy double rims, multiple screws, skulls, drips, poison symbols, red crosses, phone frame, outside margin or additional copy. Preserve the first screenshot's composition and occlusion.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-517231e8-637d-496a-bf7a-2a9c4b405001.png",
+        "pixels": [
+          784,
+          2007
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-517231e8-637d-496a-bf7a-2a9c4b405001.png",
+          "guides/today-dark.guide.png",
+          "../../../Concept/2026-12-06-apothecary/today-dark.png",
+          "../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png"
+        ],
+        "prompt": "Prepare clean, unlettered artwork for the exact UI storyboard in reference 1, the painted ShotTracker Today night screen. References 2, 3 and 4 are the original real screenshot, approved concept and app icon. Output a landscape 3:2 material sheet, front view, all isolated pieces in a single column with wide gaps against a uniform flat dark aubergine #2E1722 background. This sheet will supply the same artwork to three guide-registered cards. Manufacture blank material pieces, no typography or symbols anywhere, no words, no numbers or icons.\nUpper half: ONE long, low, wide brass label holder, with all four clipped corners, similar to reference 1, a tiny raised blank rectangular top tab centered on its upper edge, made for a two-word section name. The interior insert is perfectly uniform flat #2E1722 wine-colored label paper. Use a single fine rolled low-reflectance smoked brass in lamplight, muted bronze #846341 at brightest edge and one narrow soft highlight. No extra rules, ornaments or screws. Frame fills about 90% of image width, 32% of height. Plenty of margin around it, no cropping.\nMiddle row contains, separated and all the same compact size: amber stoppered glass medicine bottle, cobalt stoppered glass medicine bottle, plum stoppered glass medicine bottle, green stoppered glass medicine bottle. Squat bottle silhouettes with deep color and tiny blank lamplit cream unmarked paper labels. Light and short shadows from upper left. Next to these is a single fine horizontal sprig of two delicate blossoms with a few leaves, muted warm plum-ivory ink, botanical engraving in exactly the same style as the first painting.\nLowest row of four separate blank front-on action buttons: one totally flat solid oxblood filled obround lozenge with fully semicircular ends, one identical solid tincture-plum capsule, one thinly outlined aubergine paper capsule, one tiny clipped-corner engraved blank paper tag. Keep the action button surfaces absolutely uniform for live text overlay. No gleam on the controls; all beautiful physical detail goes into the bottles, sprig and frame. This is a close-up art sheet with the individual painted items evenly spaced, fully visible and easy to crop. The negative space and every protected text area are flat solid color. No weave and no lettering.",
+        "output": "exec-45956783-b11c-4f19-8184-5e276f8cb856.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The generated portrait supplied the cloth and mahogany. Scaled crops from the unlettered pass supplied the brass, bottles, sprig, paper tags and pill contours. The guide supplied the native glyphs, meter, status bar, switch and floating glass, at their original coordinates. The new title and rim lettering use Iowan Old Style Bold. All body copy sits on a flat fill. Checked at 50% guide opacity. The saved overlay is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "medications-light.png",
+    "guide": "guides/medications-light.guide.png",
+    "references": [
+      "guides/medications-light.guide.png",
+      "today-light.png",
+      "../../../Concept/2026-12-06-apothecary/medications-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker medications light guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Each row is one shallow mahogany cabinet drawer, highly crafted real wood visible along its outside edges, one quiet inset paper label plate containing the entire content. No repeated extraneous hardware. Seven visible rows starting at y168,258,356,454,553,651,749 pt. Name and secondary text at x96. Replace avatars with glass medicine vessels centered at x58. Letrozole stoppered bottle, Lisinopril cobalt bottle, Metformin plum bottle, Ozempic a green glass INJECTION VIAL with short crimped metal cap, Prednisone amber bottle, Vitamin B12 crimped vial, Vitamin D bottle partially hidden by the tab bar. Preserve the + button and floating Medications tab system glass. Daylight from upper left. Ivory linen #F2E3CF, label paper #FBF2E4, iron-gall #2E1A22 text, #5C4448 secondary, satin antique brass and mahogany. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-b2e5988a-6d3a-4bdd-9e49-6b34bf252019.png",
+        "pixels": [
+          851,
+          1848
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-b2e5988a-6d3a-4bdd-9e49-6b34bf252019.png",
+          "guides/medications-light.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker medications light portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #FBF2E4. TOP half: exactly one wide polished mahogany drawer FRONT, 4:1, perfectly front-on, minimal beveled outer wood perimeter, inner paper plate across its ENTIRE width (including left where vessels will sit), one slim clipped brass edge, NO knob, pulls, screws, tab, niches, ornaments. BOTTOM half: exactly six separated upright glass vessels on one baseline, left to right clear stoppered oral bottle, cobalt stoppered oral bottle, plum stoppered oral bottle, green crimp-top injection vial, amber stoppered oral bottle, plum crimp-top injection vial. Blank small paper labels. Compact faceted optical glass, a short shadow. Day: buttery label paper #FBF2E4, gentle antique brass with soft upper-left highlights. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-eedb3027-f39a-4e16-85b5-696963687a0e.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "Each drawer occupies the row bounded by the guide separators. The isolated vessel is centered in the letter tile. Body copy, chevrons and native glass come from this guide. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "medications-dark.png",
+    "guide": "guides/medications-dark.guide.png",
+    "references": [
+      "guides/medications-dark.guide.png",
+      "today-dark.png",
+      "../../../Concept/2026-12-06-apothecary/medications-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker medications dark guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Each row is one shallow mahogany cabinet drawer, highly crafted real wood visible along its outside edges, one quiet inset paper label plate containing the entire content. No repeated extraneous hardware. Seven visible rows starting at y168,258,356,454,553,651,749 pt. Name and secondary text at x96. Replace avatars with glass medicine vessels centered at x58. Letrozole stoppered bottle, Lisinopril cobalt bottle, Metformin plum bottle, Ozempic a green glass INJECTION VIAL with short crimped metal cap, Prednisone amber bottle, Vitamin B12 crimped vial, Vitamin D bottle partially hidden by the tab bar. Preserve the + button and floating Medications tab system glass. Night, lamplight from upper left, plum felt #1E0E16, flat aubergine paper #2E1722, ivory #F4E4CD and secondary #D2BBA2. Brass and glass catch dim highlights below the letters. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-25709657-2480-4ab8-9bef-b4113ff32e0e.png",
+        "pixels": [
+          784,
+          2007
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-25709657-2480-4ab8-9bef-b4113ff32e0e.png",
+          "guides/medications-dark.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker medications dark portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #2E1722. TOP half: exactly one wide polished mahogany drawer FRONT, 4:1, perfectly front-on, minimal beveled outer wood perimeter, inner paper plate across its ENTIRE width (including left where vessels will sit), one slim clipped brass edge, NO knob, pulls, screws, tab, niches, ornaments. BOTTOM half: exactly six separated upright glass vessels on one baseline, left to right clear stoppered oral bottle, cobalt stoppered oral bottle, plum stoppered oral bottle, green crimp-top injection vial, amber stoppered oral bottle, plum crimp-top injection vial. Blank small paper labels. Compact faceted optical glass, a short shadow. Lamplit: ALL paper inserts including loose sheets are very dark matte aubergine #2E1722, narrow subtle smoked-brass reflections and dark mahogany. Keep illumination low; no white or ivory cards. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-064dc268-abed-4727-bdcd-53610d5074a8.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "Each drawer occupies the row bounded by the guide separators. The isolated vessel is centered in the letter tile. Body copy, chevrons and native glass come from this guide. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "detail-light.png",
+    "guide": "guides/detail-light.guide.png",
+    "references": [
+      "guides/detail-light.guide.png",
+      "today-light.png",
+      "../../../Concept/2026-12-06-apothecary/detail-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker detail light guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Header at (16,168,370,136) is a prescription label with a fine inset double rule and one tiny botanical fleuron centered along its bottom edge. Same plum stoppered bottle as Today for Metformin in the 44 pt M slot. Supply at y335, its paper card at y362; two links on one plain paper at y529, How this schedule works heading and paper at y665/691. Leave Back, Edit and bottom glass untouched. Daylight from upper left. Ivory linen #F2E3CF, label paper #FBF2E4, iron-gall #2E1A22 text, #5C4448 secondary, satin antique brass and mahogany. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-32ff56ec-03f0-4072-96b6-394c81de451d.png",
+        "pixels": [
+          851,
+          1847
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-32ff56ec-03f0-4072-96b6-394c81de451d.png",
+          "guides/detail-light.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker detail light portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #FBF2E4. TOP: one horizontal engraved prescription label, 2.72:1, very thin double-ink rule, clipped corners. One small symmetrical foliate printer's fleuron integrated at bottom center only. Entire interior flat and blank. BOTTOM: one plain unframed loose paper slip with gently rounded corners, subtly visible cut paper edge, no rules or metal. No vessels needed. Day: buttery label paper #FBF2E4, gentle antique brass with soft upper-left highlights. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-fa2a33f6-290b-4fed-a24b-5dd33b2f7c15.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The engraved label and loose paper edges follow the guide card bounds. The bottle is taken from the Medications material sheet for this appearance. The meter, schedule copy, links and system controls come from this guide. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide.",
+      "vessel_source": "exec-eedb3027-f39a-4e16-85b5-696963687a0e.png"
+    }
+  },
+  {
+    "file": "detail-dark.png",
+    "guide": "guides/detail-dark.guide.png",
+    "references": [
+      "guides/detail-dark.guide.png",
+      "today-dark.png",
+      "../../../Concept/2026-12-06-apothecary/detail-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker detail dark guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Header at (16,168,370,136) is a prescription label with a fine inset double rule and one tiny botanical fleuron centered along its bottom edge. Same plum stoppered bottle as Today for Metformin in the 44 pt M slot. Supply at y335, its paper card at y362; two links on one plain paper at y529, How this schedule works heading and paper at y665/691. Leave Back, Edit and bottom glass untouched. Night, lamplight from upper left, plum felt #1E0E16, flat aubergine paper #2E1722, ivory #F4E4CD and secondary #D2BBA2. Brass and glass catch dim highlights below the letters. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-3758bd06-e77f-45d0-95c3-ea7387230dc7.png",
+        "pixels": [
+          851,
+          1849
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-3758bd06-e77f-45d0-95c3-ea7387230dc7.png",
+          "guides/detail-dark.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker detail dark portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #2E1722. TOP: one horizontal engraved prescription label, 2.72:1, very thin double-ink rule, clipped corners. One small symmetrical foliate printer's fleuron integrated at bottom center only. Entire interior flat and blank. BOTTOM: one plain unframed loose paper slip with gently rounded corners, subtly visible cut paper edge, no rules or metal. No vessels needed. Lamplit: ALL paper inserts including loose sheets are very dark matte aubergine #2E1722, narrow subtle smoked-brass reflections and dark mahogany. Keep illumination low; no white or ivory cards. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-6919eac9-359b-491c-961e-9cb10db6fb2e.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The engraved label and loose paper edges follow the guide card bounds. The bottle is taken from the Medications material sheet for this appearance. The meter, schedule copy, links and system controls come from this guide. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide.",
+      "vessel_source": "exec-064dc268-abed-4727-bdcd-53610d5074a8.png"
+    }
+  },
+  {
+    "file": "history-light.png",
+    "guide": "guides/history-light.guide.png",
+    "references": [
+      "guides/history-light.guide.png",
+      "today-light.png",
+      "../../../Concept/2026-12-06-apothecary/history-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker history light guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Turn each horizontal filter at y180 into a small paper tag, keep All selected and rightmost Ozempic cropped. Adherence masthead is an open two-column ledger at x16 y255, w370 h147, with a very slim bookcloth binding strip at the top. The four figures use Iowan. December 2026 at y434 and events below y461 form a single ledger page; faint horizontal ink ruling between entries, a fine column rule in the left margin. Preserve event copy, type sizes, partial occlusion, export glass and native History tab. No date stamps or extra headings. Daylight from upper left. Ivory linen #F2E3CF, label paper #FBF2E4, iron-gall #2E1A22 text, #5C4448 secondary, satin antique brass and mahogany. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-83b03ecd-34ab-4bf7-a8a2-b56ecb61ab3d.png",
+        "pixels": [
+          851,
+          1848
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-83b03ecd-34ab-4bf7-a8a2-b56ecb61ab3d.png",
+          "guides/history-light.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker history light portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #FBF2E4. TOP: a wide, flat, blank ledger masthead rectangle w:h=2.5:1 with slim horizontal wine-colored woven bookcloth strip bound along upper edge only. Very subtle paper edge. Middle: one long plain ledger leaf with one vertical muted ink column rule in its far left gutter, faint horizontal rules. Bottom: two small wide clipped-end paper index tags with a blind embossed edge, first plum-tinted, second ordinary stock. No holes, cords or metal. Day: buttery label paper #FBF2E4, gentle antique brass with soft upper-left highlights. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-58997495-c0c7-4ea1-a969-53c5f726deb2.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The binding and index tags come from the unlettered sheet. Rules follow the entry boundaries and the left gutter. The rightmost chip fades at the captured viewport edge. Figures, medication names on the tags and entries, and the month heading use Iowan. Other copy and glass come from this guide. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "history-dark.png",
+    "guide": "guides/history-dark.guide.png",
+    "references": [
+      "guides/history-dark.guide.png",
+      "today-dark.png",
+      "../../../Concept/2026-12-06-apothecary/history-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker history dark guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Turn each horizontal filter at y180 into a small paper tag, keep All selected and rightmost Ozempic cropped. Adherence masthead is an open two-column ledger at x16 y255, w370 h147, with a very slim bookcloth binding strip at the top. The four figures use Iowan. December 2026 at y434 and events below y461 form a single ledger page; faint horizontal ink ruling between entries, a fine column rule in the left margin. Preserve event copy, type sizes, partial occlusion, export glass and native History tab. No date stamps or extra headings. Night, lamplight from upper left, plum felt #1E0E16, flat aubergine paper #2E1722, ivory #F4E4CD and secondary #D2BBA2. Brass and glass catch dim highlights below the letters. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-47ea59f9-9157-45f2-a3e1-ee1d2da386e4.png",
+        "pixels": [
+          851,
+          1848
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-47ea59f9-9157-45f2-a3e1-ee1d2da386e4.png",
+          "guides/history-dark.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker history dark portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #2E1722. TOP: a wide, flat, blank ledger masthead rectangle w:h=2.5:1 with slim horizontal wine-colored woven bookcloth strip bound along upper edge only. Very subtle paper edge. Middle: one long plain ledger leaf with one vertical muted ink column rule in its far left gutter, faint horizontal rules. Bottom: two small wide clipped-end paper index tags with a blind embossed edge, first plum-tinted, second ordinary stock. No holes, cords or metal. Lamplit: ALL paper inserts including loose sheets are very dark matte aubergine #2E1722, narrow subtle smoked-brass reflections and dark mahogany. Keep illumination low; no white or ivory cards. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-54d2506b-c5f4-468c-a9c5-b1dfacb2d6d6.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The binding and index tags come from the unlettered sheet. Rules follow the entry boundaries and the left gutter. The rightmost chip fades at the captured viewport edge. Figures, medication names on the tags and entries, and the month heading use Iowan. Other copy and glass come from this guide. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "wizard-light.png",
+    "guide": "guides/wizard-light.guide.png",
+    "references": [
+      "guides/wizard-light.guide.png",
+      "today-light.png",
+      "../../../Concept/2026-12-06-apothecary/wizard-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker wizard light guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Preserve the native rounded modal sheet silhouette, dimmed backdrop, Back / Type / Cancel toolbar, empty lower sheet, and captured Step 3 of 10. Thin two-tone brass progress rule same extent at y168. Iowan question at x16 y192. Two clipped brass label holders, paper face, at x16 y233 and 306, each 370×65 pt. By mouth selected on muted plum-tinted paper with existing SF symbol and check; Injection unselected with ring. Original native off toggle. Continue solid plum pill at x16 y770, h58; ivory SF text. No tab bar. Daylight from upper left. Ivory linen #F2E3CF, label paper #FBF2E4, iron-gall #2E1A22 text, #5C4448 secondary, satin antique brass and mahogany. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-16d8a915-9e0b-41e9-a87a-06471f472154.png",
+        "pixels": [
+          851,
+          1848
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-16d8a915-9e0b-41e9-a87a-06471f472154.png",
+          "guides/wizard-light.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker wizard light portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #FBF2E4. TOP: one very wide low blank option slip, 5.65:1, faintly plum-tinted perfectly solid paper face, held at all four clipped corners by ONE slender rolled antique-brass edge. MIDDLE: second blank slip same proportions, same metal, neutral paper face. No tabs, bolts, ornaments. BOTTOM: one long, horizontal, super thin brass progress rule, darker track, first 30% highlighted. Wide blank space between all three pieces. Day: buttery label paper #FBF2E4, gentle antique brass with soft upper-left highlights. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-c0acfeb4-5f92-43c6-80a5-f82e4bba8da8.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The guide supplies the native modal outline, toolbar, SF Symbols, option labels, radio states, toggle and footer. The unlettered holders and brass track register to the guide. The progress stop is 30%. The guide already sets the question in Iowan. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "wizard-dark.png",
+    "guide": "guides/wizard-dark.guide.png",
+    "references": [
+      "guides/wizard-dark.guide.png",
+      "today-dark.png",
+      "../../../Concept/2026-12-06-apothecary/wizard-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker wizard dark guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials. Image 3 supplies material vocabulary only; ignore its layout and content. Preserve the native rounded modal sheet silhouette, dimmed backdrop, Back / Type / Cancel toolbar, empty lower sheet, and captured Step 3 of 10. Thin two-tone brass progress rule same extent at y168. Iowan question at x16 y192. Two clipped brass label holders, paper face, at x16 y233 and 306, each 370×65 pt. By mouth selected on muted plum-tinted paper with existing SF symbol and check; Injection unselected with ring. Original native off toggle. Continue solid plum pill at x16 y770, h58; ivory SF text. No tab bar. Night, lamplight from upper left, plum felt #1E0E16, flat aubergine paper #2E1722, ivory #F4E4CD and secondary #D2BBA2. Brass and glass catch dim highlights below the letters. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-59881280-def6-421c-a343-055bb2085f52.png",
+        "pixels": [
+          784,
+          2007
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-59881280-def6-421c-a343-055bb2085f52.png",
+          "guides/wizard-dark.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker wizard dark portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #2E1722. TOP: one very wide low blank option slip, 5.65:1, faintly plum-tinted perfectly solid paper face, held at all four clipped corners by ONE slender rolled antique-brass edge. MIDDLE: second blank slip same proportions, same metal, neutral paper face. No tabs, bolts, ornaments. BOTTOM: one long, horizontal, super thin brass progress rule, darker track, first 30% highlighted. Wide blank space between all three pieces. Lamplit: ALL paper inserts including loose sheets are very dark matte aubergine #2E1722, narrow subtle smoked-brass reflections and dark mahogany. Keep illumination low; no white or ivory cards. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-47538f68-1141-4d77-aa6f-6e8493cbb9be.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The guide supplies the native modal outline, toolbar, SF Symbols, option labels, radio states, toggle and footer. The unlettered holders and brass track register to the guide. The progress stop is 30%. The guide already sets the question in Iowan. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "settings-light.png",
+    "guide": "guides/settings-light.guide.png",
+    "references": [
+      "guides/settings-light.guide.png",
+      "today-light.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker settings light guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials.  Quiet page. Iowan Settings title and Notifications / Routine Windows section titles on clean stock. Two grouped paper cards at x16 y209 and y681, width 370. Soft single paper edge with barely visible lift, blank flat interior. Keep every native row, explanatory text, time picker, four on toggles, stepper and floating glass Settings tab precisely as captured. One short fine rule beside title is the maximum ornament. No ornate frames, wood or decoration on cards. Daylight from upper left. Ivory linen #F2E3CF, label paper #FBF2E4, iron-gall #2E1A22 text, #5C4448 secondary, satin antique brass and mahogany. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-027c3703-2de2-4cac-b5ec-e545ecf1ab18.png",
+        "pixels": [
+          851,
+          1848
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-027c3703-2de2-4cac-b5ec-e545ecf1ab18.png",
+          "guides/settings-light.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker settings light portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #FBF2E4. One large isolated softly cornered sheet of blank label stock seen perfectly straight down. Unbroken solid interior, one almost imperceptible pressed paper edge with short soft lower shadow. No frame, border engraving, sprig, rules, ornaments or other objects. Day: buttery label paper #FBF2E4, gentle antique brass with soft upper-left highlights. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-a1ad6465-b5af-4256-9147-fe56c99d4187.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The unlettered sheet supplies the pressed paper edge for both groups. The guide supplies native switches, time fields, stepper geometry and selected tab. Headings use Iowan and the stepper glyphs take the theme tint. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  },
+  {
+    "file": "settings-dark.png",
+    "guide": "guides/settings-dark.guide.png",
+    "references": [
+      "guides/settings-dark.guide.png",
+      "today-dark.png"
+    ],
+    "prompt": "Style-transfer. EDIT IMAGE 1, the actual ShotTracker settings dark guide. Full-bleed iPhone 17 portrait 402×874 points (1206×2622 target), no device bezel. Trace the screenshot exactly: every glyph, row, time, name, icon, native control, occlusion and outer margin in its own location. Image 2 is the approved Today appearance for paint quality, lighting and materials.  Quiet page. Iowan Settings title and Notifications / Routine Windows section titles on clean stock. Two grouped paper cards at x16 y209 and y681, width 370. Soft single paper edge with barely visible lift, blank flat interior. Keep every native row, explanatory text, time picker, four on toggles, stepper and floating glass Settings tab precisely as captured. One short fine rule beside title is the maximum ornament. No ornate frames, wood or decoration on cards. Night, lamplight from upper left, plum felt #1E0E16, flat aubergine paper #2E1722, ivory #F4E4CD and secondary #D2BBA2. Brass and glass catch dim highlights below the letters. Tactile edge detail, fully solid flat fill under all text. Iowan Old Style Bold for large nav titles, Iowan for medication names and headings, SF Pro for all other text. Keep the native glass from the screenshot. No invented copy, ornament panels, duplicate labels, poison symbols, red crosses, drips or skulls.",
+    "tool": "image_gen.imagegen",
+    "notes": {
+      "portrait": {
+        "output": "exec-02f5a628-5334-42be-bbe0-ddd92d1bcec5.png",
+        "pixels": [
+          784,
+          2007
+        ]
+      },
+      "unlettered_art_pass": {
+        "tool": "image_gen.imagegen",
+        "references": [
+          "exec-02f5a628-5334-42be-bbe0-ddd92d1bcec5.png",
+          "guides/settings-dark.guide.png"
+        ],
+        "prompt": "Extract clean UNLETTERED material for the ShotTracker settings dark portrait painting in image 1. Image 2 is the guide for scale. Landscape 3:2 asset sheet, all pieces individually separated, straight-on with outer margins, on uniform solid #2E1722. One large isolated softly cornered sheet of blank label stock seen perfectly straight down. Unbroken solid interior, one almost imperceptible pressed paper edge with short soft lower shadow. No frame, border engraving, sprig, rules, ornaments or other objects. Lamplit: ALL paper inserts including loose sheets are very dark matte aubergine #2E1722, narrow subtle smoked-brass reflections and dark mahogany. Keep illumination low; no white or ivory cards. Preserve the portrait's craft at the material edges. The interiors are solid blank colour. Zero writing, letters, numbers, border text, glyphs, symbols, UI, badges, or watermarks.",
+        "output": "exec-b356ee8d-6e01-487d-b8fa-2ee3f70f63d0.png",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "registration": "The unlettered sheet supplies the pressed paper edge for both groups. The guide supplies native switches, time fields, stepper geometry and selected tab. Headings use Iowan and the stepper glyphs take the theme tint. The portrait supplies the ground texture. Inspected at 50% guide opacity. The saved proof is 60% storyboard and 40% guide."
+    }
+  }
+]

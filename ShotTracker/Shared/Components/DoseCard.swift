@@ -17,6 +17,8 @@ struct DoseCard: View {
     var onSnooze: (() -> Void)?
     var onSkip: (() -> Void)?
     var onUndo: (() -> Void)?
+    /// The section's name for the brass tab on the first card of a section (Apothecary frames only); nil for the rest.
+    var sectionTab: String?
 
     private var medication: Medication? { dose.medication }
     private var medicationName: String { medication?.displayName ?? "Medication" }
@@ -56,12 +58,7 @@ struct DoseCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.l)
-        .surface(isOverdue ? .tinted(.danger) : .raised, radius: .card)
-        .overlay {
-            if isOverdue {
-                ctx.shape(.card).strokeBorder(.tone(.danger, .border), lineWidth: ctx.isIncreasedContrast ? 2 : 1)
-            }
-        }
+        .modifier(CardGround(isOverdue: isOverdue, sectionTab: sectionTab))
         .accessibilityElement(children: .contain)
     }
 
@@ -296,5 +293,28 @@ struct DoseCard: View {
             parts.append("Double tap Undo to revert.")
         }
         return parts.joined(separator: " ")
+    }
+}
+
+/// Under the Apothecary (frames shown) the brass label holder, the first card of a section carrying its tab; otherwise
+/// the raised surface, tinted with a danger border for an overdue dose.
+private struct CardGround: ViewModifier {
+    let isOverdue: Bool
+    let sectionTab: String?
+    @Environment(\.atelierTheme) private var theme
+    @Environment(\.themeContext) private var ctx
+
+    func body(content: Content) -> some View {
+        if ApothecaryArt.showsFrames(theme, ctx) {
+            content.apothecaryLabelHolder(sectionTab: sectionTab)
+        } else {
+            content
+                .surface(isOverdue ? .tinted(.danger) : .raised, radius: .card)
+                .overlay {
+                    if isOverdue {
+                        ctx.shape(.card).strokeBorder(.tone(.danger, .border), lineWidth: ctx.isIncreasedContrast ? 2 : 1)
+                    }
+                }
+        }
     }
 }

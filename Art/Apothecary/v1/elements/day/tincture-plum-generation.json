@@ -1,0 +1,18 @@
+{
+  "tool": "image_gen",
+  "prompt": "ShotTracker, Victorian apothecary medication artwork, day tincture-plum. A single isolated, carefully modelled miniature for a 44 × 44 pt dose-card slot (132 × 132 px final). Images 1–2 are the approved day and night Today boards, 3–4 the light and dark app icons for materials and light, 5 the existing amber bottle cutouts at native resolution (day on the left, night on the right). Match the day bottle's treatment and the day board's lighting. Paint only the following subject, fully visible and centred, with a similar visual weight and a 23–40 pt silhouette.\nOne upright slim coloured glass medicine dropper bottle with round shoulders, a narrow brass ferrule and unmistakable soft rounded black rubber squeeze bulb at its top. Small blank warm ivory paper front label. Colour of glass: soft aubergine plum.\nGentle warm daylight from top left, ivory paper reflections and rolled brass. One short soft translucent contact shadow immediately below and a little to the right. Genuine transparent RGBA everywhere else. Tight coherent silhouette and clear material highlights for small size. No ground, backdrop, checkerboard, borders, extra props, lettering, numbers, text, emblems, skulls, poison imagery, blood, drips, droplets or red crosses.",
+  "references": [
+    "../../storyboards/today-light.png",
+    "../../storyboards/today-dark.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
+    "../../../../../ShotTracker/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png",
+    "bottle-amber@3x.png",
+    "../night/bottle-amber@3x.png"
+  ],
+  "path": "tincture-plum@3x.png",
+  "notes": {
+    "raw_output": "/Users/bedar/.codex/generated_images/01a24ca9-8de1-7252-9ae7-3a46a670137b/exec-9d0ecb9e-ad9a-41f4-9d5d-23c56c321b21.png",
+    "reference_layout": "The two original amber cutouts form a single 264 × 132 px reference, day at (0, 0) and night at (132, 0).",
+    "finishing": "Fitted the painted silhouette to the 44 pt slot with its generated alpha. Tapered distant shadow to keep contact local."
+  }
+}
