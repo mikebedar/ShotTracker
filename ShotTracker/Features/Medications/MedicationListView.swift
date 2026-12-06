@@ -73,9 +73,8 @@ struct MedicationListView: View {
                 }
             }
             .sheet(isPresented: $isPresentingAddMedication) {
-                NavigationStack {
-                    EditMedicationView()
-                }
+                // The guided flow; its first screen and review offer the full form.
+                AddMedicationWizard()
             }
         }
     }

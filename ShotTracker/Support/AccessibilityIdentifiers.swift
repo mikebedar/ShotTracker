@@ -33,6 +33,13 @@ enum AccessibilityID {
     static let keepEditingButton = "button.keepEditing"
     static let scheduleSummary = "text.scheduleSummary"
     static let heldDoseNote = "text.heldDose"
+    /// The guided Add Medication flow (`AddMedicationWizard`).
+    static let wizardContinueButton = "button.wizardContinue"
+    static let wizardFullFormButton = "button.addMedicationFullForm"
+    static let wizardNameField = "field.wizardName"
+    static func wizardStep(_ id: String) -> String { "wizard.step.\(id)" }
+    /// An `OptionCardGroup` on a wizard step: its options are `wizard.<step>.option.<id>`.
+    static func wizardChoices(_ step: String) -> String { "wizard.\(step)" }
 
     static func medicationRow(_ id: UUID) -> String {
         "row.medication.\(id.uuidString)"

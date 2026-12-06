@@ -12,7 +12,7 @@ final class MedicationLookupFlowUITests: XCTestCase {
     func testAddMedicationViaLookupThenDelete() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
 
         // Lookup mode is the default — the search field should already be visible.
         let searchField = app.textFields["field.medicationSearch"]
@@ -59,7 +59,7 @@ final class MedicationLookupFlowUITests: XCTestCase {
     func testStrengthPickerShowsWhatIsOnTheBox() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
 
         let searchField = app.textFields["field.medicationSearch"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 5))
@@ -90,7 +90,7 @@ final class MedicationLookupFlowUITests: XCTestCase {
     func testLookupExplainsNoMatchesAndOutages() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
 
         let searchField = app.textFields["field.medicationSearch"]
         XCTAssertTrue(searchField.waitForExistence(timeout: 5))

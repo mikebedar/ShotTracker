@@ -15,7 +15,7 @@ final class MedicationEditFlowUITests: XCTestCase {
         let app = XCUIApplication.launchedForTesting()
 
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
 
         let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch

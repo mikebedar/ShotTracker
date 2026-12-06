@@ -15,7 +15,7 @@ final class MedicationArchiveUITests: XCTestCase {
         let app = XCUIApplication.launchedForTesting()
 
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
 
         // Switch to Manual mode to avoid any live-network dependency in this test.
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()

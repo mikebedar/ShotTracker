@@ -346,7 +346,12 @@ struct EditMedicationView: View {
         case displayName
     }
 
-    init(medication: Medication? = nil) {
+    /// - Parameters:
+    ///   - startingDraft: A new medication's answers so far, from the guided Add flow ("Fine-tune in the full form"):
+    ///     the form opens on them in Manual mode.
+    ///   - choicesMade: The draft's missed-dose and travel choices count as the person's own (the flow asked about
+    ///     them), so a change of kind doesn't re-suggest them.
+    init(medication: Medication? = nil, startingDraft: MedicationDraft? = nil, choicesMade: Bool = false) {
         self.medication = medication
         _draft = State(initialValue: medication.map { MedicationDraft(medication: $0) } ?? MedicationDraft())
         _searchModel = State(initialValue: MedicationSearchModel(lookupService: AppDependencies.shared.lookupService))
@@ -361,6 +366,12 @@ struct EditMedicationView: View {
             var suggested = MedicationDraft()
             suggested.applySuggestedTravelSettings()
             _draft = State(initialValue: suggested)
+        }
+        if medication == nil, let startingDraft {
+            _draft = State(initialValue: startingDraft)
+            _addMode = State(initialValue: .manual)
+            _missedDosePolicyUserSet = State(initialValue: choicesMade)
+            _travelChoicesUserSet = State(initialValue: choicesMade)
         }
     }
 
@@ -870,9 +881,7 @@ struct EditMedicationView: View {
         }
     }
 
-    private var defaultSupplyUnit: String {
-        draft.kind == .injection ? "doses" : "tablets"
-    }
+    private var defaultSupplyUnit: String { draft.defaultSupplyUnit }
 
     private func nextUnusedSlot() -> TimingAnchorKind {
         let used = Set(draft.timings.map(\.kind))
@@ -993,115 +1002,7 @@ struct EditMedicationView: View {
 
     private func performSave() {
         guard validate() else { return }
-        let trimmedName = draft.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        let medication = medication ?? Medication(displayName: trimmedName)
-        medication.displayName = trimmedName
-        medication.canonicalName = draft.canonicalName.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
-        medication.normalizedMedicationCode = draft.normalizedMedicationCode.nilIfEmpty
-        medication.notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
-        medication.imageData = draft.imageData
-        medication.isActive = true
-        medication.kind = draft.kind
-        medication.takeWithFood = draft.takeWithFood
-        medication.timeSensitiveNotifications = draft.timeSensitiveOverride
-        medication.selectedStrengthAndForm = draft.selectedStrengthAndForm
-        medication.drugLabelInfo = draft.drugLabelInfo
-
-        if draft.tracksSupply {
-            let perContainer = max(1, draft.unitsPerContainer)
-            // An empty unit used to switch tracking off silently (tracking means a
-            // non-empty unit); fall back to the placeholder the field showed.
-            medication.supplyUnitLabel = draft.supplyUnitLabel.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
-                ?? defaultSupplyUnit
-            medication.unitsPerContainer = perContainer
-            medication.supplyLowThreshold = draft.supplyLowThreshold
-            // Preserve the existing container breakdown when the on-hand total is unchanged
-            // (so taking doses hasn't been silently re-bucketed); otherwise rebuild it as a
-            // partial "open" container followed by full ones.
-            if !(medication.isTrackingSupply && draft.onHandUnits == medication.totalRemaining) {
-                medication.supplyContainers = Self.containers(forOnHand: draft.onHandUnits, perContainer: perContainer)
-            }
-        } else {
-            medication.supplyUnitLabel = nil
-        }
-
-        if self.medication == nil {
-            modelContext.insert(medication)
-        }
-
-        let currentRegimen = medication.regimens.active
-        if draft.scheduleDiffers(from: currentRegimen) {
-            for existingRegimen in medication.regimens where existingRegimen.isActive {
-                existingRegimen.isActive = false
-            }
-
-            let newVersion = (medication.regimens.map(\.version).max() ?? 0) + 1
-            let regimen = MedicationRegimen(
-                version: newVersion,
-                anchorDate: draft.anchorDate,
-                timeZoneIdentifier: draft.homeTimeZoneIdentifier,
-                recurrenceRule: draft.recurrenceRule,
-                timings: draft.timings,
-                graceWindowMinutes: draft.graceWindowMinutes,
-                missedDosePolicy: draft.missedDosePolicy,
-                minimumIntervalHours: draft.minimumIntervalHours,
-                travelPolicy: draft.travelPolicy,
-                travelSpacing: draft.travelSpacing,
-                travelMinimumHours: draft.travelMinimumHoursSet ? draft.travelMinimumHours : nil,
-                travelLanding: draft.travelLanding,
-                medication: medication
-            )
-            for phase in draft.makePhases() {
-                phase.regimen = regimen
-                regimen.phases.append(phase)
-                modelContext.insert(phase)
-            }
-            let reminderPolicy = draft.reminderPolicy
-            reminderPolicy.regimen = regimen
-            regimen.reminderPolicies.append(reminderPolicy)
-            medication.regimens.append(regimen)
-
-            modelContext.insert(regimen)
-            modelContext.insert(reminderPolicy)
-        } else if let currentRegimen, draft.reminderPolicyDiffers(from: currentRegimen.activeReminderPolicy) {
-            // Reminder settings don't change which doses exist — no new version, just a
-            // newer policy (`activeReminderPolicy` is the most recent one).
-            let reminderPolicy = draft.reminderPolicy
-            reminderPolicy.regimen = currentRegimen
-            currentRegimen.reminderPolicies.append(reminderPolicy)
-            modelContext.insert(reminderPolicy)
-        }
-
-        try? modelContext.save()
-        dependencies.refreshSchedules(context: modelContext)
-
-        // Prime the notification permission at the moment it makes obvious sense — the
-        // user just created a schedule that needs reminders. iOS shows the system prompt
-        // only once; later calls are no-ops. (Not under UI tests: the system alert
-        // would sit on top of the next screen.)
-        if dependencies.notificationScheduler.authorizationStatus == .notDetermined, !LaunchOptions.isUITesting {
-            Task { await dependencies.notificationScheduler.requestAuthorization() }
-        }
-
+        MedicationSaving.save(draft, to: medication, context: modelContext, dependencies: dependencies)
         dismiss()
-    }
-
-    /// Split a total on-hand count into containers: a partial open container first
-    /// (the remainder currently in use), then full containers.
-    private static func containers(forOnHand onHand: Int, perContainer: Int) -> [Int] {
-        guard onHand > 0 else { return [] }
-        let per = max(1, perContainer)
-        var result: [Int] = []
-        let remainder = onHand % per
-        if remainder > 0 { result.append(remainder) }
-        result.append(contentsOf: Array(repeating: per, count: onHand / per))
-        return result
-    }
-}
-
-private extension String {
-    var nilIfEmpty: String? {
-        isEmpty ? nil : self
     }
 }

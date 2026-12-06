@@ -21,7 +21,7 @@ final class TravelOptionsUITests: XCTestCase {
     @MainActor
     private func setUpTravelPill(_ app: XCUIApplication, shot: (String) -> Void = { _ in }) {
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
         let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
         XCTAssertTrue(nameField.waitForExistence(timeout: 10))
@@ -154,7 +154,7 @@ final class TravelOptionsScreenshotUITests: XCTestCase {
     func testTravelOptionsTour() throws {
         let app = XCUIApplication.launchedForTesting(deviceTimeZone: "America/New_York")
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
         let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
         XCTAssertTrue(nameField.waitForExistence(timeout: 10))

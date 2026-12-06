@@ -36,10 +36,19 @@ extension XCUIApplication {
         return tabBars.buttons[titles[identifier] ?? identifier]
     }
 
+    /// + on Medications opens the guided Add flow; this goes on to the one-page form ("Use the full form instead"),
+    /// which opens in Lookup mode as it always did.
+    func openFullAddForm() {
+        buttons["button.addMedication"].tap()
+        let fullForm = buttons["button.addMedicationFullForm"]
+        XCTAssertTrue(fullForm.waitForExistence(timeout: 10))
+        fullForm.tap()
+    }
+
     /// Adds a daily medication in Manual mode and returns to the Medications list.
     func addManualMedication(named name: String) {
         tab("tab.medications").tap()
-        buttons["button.addMedication"].tap()
+        openFullAddForm()
         segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
         let nameField = textFields.matching(identifier: "button.saveMedication.name").firstMatch
         XCTAssertTrue(nameField.waitForExistence(timeout: 10))

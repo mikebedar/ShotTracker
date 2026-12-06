@@ -216,7 +216,7 @@ final class AppFlowUITests: XCTestCase {
     func testPhasedScheduleCanBeCreated() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
         let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
         XCTAssertTrue(nameField.waitForExistence(timeout: 5))
@@ -250,7 +250,7 @@ final class AppFlowUITests: XCTestCase {
     func testAnyTimeDoseIsDueAllDay() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
         let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
         XCTAssertTrue(nameField.waitForExistence(timeout: 5))
@@ -282,7 +282,7 @@ final class AppFlowUITests: XCTestCase {
     func testComingUpDoseCanBeTakenEarly() throws {
         let app = XCUIApplication.launchedForTesting()
         app.tab("tab.medications").tap()
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         app.segmentedControls["button.addMedicationModeSwitcher"].buttons["Manual"].tap()
         let nameField = app.textFields.matching(identifier: "button.saveMedication.name").firstMatch
         XCTAssertTrue(nameField.waitForExistence(timeout: 5))

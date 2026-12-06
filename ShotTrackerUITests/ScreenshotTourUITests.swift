@@ -89,7 +89,7 @@ final class ScreenshotTourUITests: XCTestCase {
         shot("12-phased-detail")
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        app.buttons["button.addMedication"].tap()
+        app.openFullAddForm()
         sleep(1)
         let search = app.textFields["field.medicationSearch"]
         if search.waitForExistence(timeout: 5) {
