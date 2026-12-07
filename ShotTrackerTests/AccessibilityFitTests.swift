@@ -68,6 +68,11 @@ struct AccessibilityFitTests {
                 dose: dose, status: status, onTake: {}, onSnooze: status == .upcoming ? nil : {}, onSkip: {}, onUndo: {}
             ))
         }
+        // The first card of a section: under the Apothecary its brass holder and tab must give way at AX sizes
+        // (marked `.auditsDecoration`, so the probe fails if either is still drawn).
+        failures += check("DoseCard first in section", DoseCard(
+            dose: dose, status: .overdue, onTake: {}, onSnooze: {}, onSkip: {}, onUndo: {}, sectionTab: "Overdue"
+        ))
         dose.completedAt = .now
         failures += check("DoseCard taken", DoseCard(dose: dose, status: .takenLate, onUndo: {}))
         #expect(failures.isEmpty, "\(failures.joined(separator: "\n"))")

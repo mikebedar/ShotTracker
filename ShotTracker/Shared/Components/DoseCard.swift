@@ -305,7 +305,7 @@ private struct CardGround: ViewModifier {
     @Environment(\.themeContext) private var ctx
 
     func body(content: Content) -> some View {
-        if ApothecaryArt.showsFrames(theme, ctx) {
+        if ApothecaryArt.isActive(theme), !ctx.prefersPlainSurfaces {
             content.apothecaryLabelHolder(sectionTab: sectionTab)
         } else {
             content

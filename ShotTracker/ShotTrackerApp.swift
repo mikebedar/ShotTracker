@@ -30,8 +30,6 @@ struct ShotTrackerApp: App {
     init() {
         let appearance = AppAppearance.makePreferences()
         _appearance = State(initialValue: appearance)
-        // Before any navigation bar exists: titles in the theme's display family (Iowan under the Apothecary).
-        NavigationTitleStyle.apply(appearance.theme)
         // `-deviceTimeZone <id>` (Debug): pretend the device is in another zone, before
         // anything reads the clock.
         LaunchOptions.applyDeviceTimeZoneOverride()
@@ -47,13 +45,13 @@ struct ShotTrackerApp: App {
                 .environment(\.appDependencies, dependencies)
                 // Outside the TabView: toasts (with Undo), confirmations and errors for every tab.
                 .atelierPresenter(toastPlacement: AppAppearance.toastPlacement)
+                // Navigation-bar titles in the theme's display family (Iowan under the Apothecary).
+                .themeNavigationTitles()
                 // Outermost: the theme every view and component reads.
                 .atelierPreferences(appearance)
                 .task { AppAppearance.publishToWidget(appearance.values) }
                 .onChange(of: appearance.values) { _, values in
                     AppAppearance.publishToWidget(values)
-                    NavigationTitleStyle.apply(appearance.theme)
-                    NavigationTitleStyle.refreshVisibleBars()
                 }
                 // UI tests get a throwaway suite for @AppStorage too (Today's list/calendar mode).
                 .defaultAppStorage(LaunchOptions.defaults)

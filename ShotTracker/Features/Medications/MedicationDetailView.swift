@@ -152,7 +152,7 @@ struct MedicationDetailView: View {
             NavigationStack {
                 EditMedicationView(medication: medication)
             }
-            .sheetGround()
+            .sheetBackground()
         }
         .sheet(isPresented: $isPresentingRefill) {
             RefillSheet(defaultQuantity: medication.unitsPerContainer ?? 0,
@@ -160,7 +160,6 @@ struct MedicationDetailView: View {
                         containerNoun: medication.kind.containerNoun) { quantity in
                 logRefill(quantity)
             }
-            .sheetGround()
         }
         .feedback(feedbackPulse)
     }

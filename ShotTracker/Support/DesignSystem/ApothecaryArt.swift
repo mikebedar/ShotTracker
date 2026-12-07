@@ -1,21 +1,16 @@
 import Atelier
 import SwiftUI
-import UIKit
 
 /// The Apothecary theme's painted art (`Assets.xcassets/Apothecary`, day and night in each image set; sources, prompts
 /// and slicing in `Art/Apothecary/v1/elements`). Decided 2026-12-06: rich everywhere with night mode, Iowan titles.
 ///
-/// The art is drawn only under the Apothecary theme. Frames and tabs give way to plain themed surfaces at the
-/// accessibility text sizes and under Increase Contrast (`showsFrames`), as the art direction asks; vessels and the page
-/// ground stay. Nothing here carries text: names, times and statuses are always live.
+/// The art is drawn only under the Apothecary theme. Frames and tabs give way to plain themed surfaces where Atelier's
+/// `ThemeContext.prefersPlainSurfaces` holds (accessibility text sizes, Increase Contrast), as the art direction asks;
+/// they are marked `.auditsDecoration` so the AX5 fit probe fails if one is still drawn. Vessels and the page ground
+/// stay. Nothing here carries text: names, times and statuses are always live.
 enum ApothecaryArt {
     static func isActive(_ theme: AtelierTheme.Theme) -> Bool {
         theme.id == ShotTrackerTheme.apothecaryID
-    }
-
-    /// Brass frames and tabs: Apothecary, standard contrast, below the accessibility sizes.
-    static func showsFrames(_ theme: AtelierTheme.Theme, _ ctx: ThemeContext) -> Bool {
-        isActive(theme) && !ctx.isAccessibilitySize && !ctx.isIncreasedContrast
     }
 
     fileprivate static func image(_ name: String) -> Image {
@@ -50,13 +45,14 @@ struct VesselImage: View {
 // MARK: - Label holder and section tab
 
 extension View {
-    /// The brass label holder behind a card (call only where `ApothecaryArt.showsFrames` holds), with the section's
-    /// tab straddling its top edge on the first card of a section.
+    /// The brass label holder behind a card (call only under the Apothecary where `ctx.prefersPlainSurfaces` is
+    /// false), with the section's tab straddling its top edge on the first card of a section.
     func apothecaryLabelHolder(sectionTab: String?) -> some View {
         background {
             // 12 pt caps keep the clipped corners and their highlights; the paper centre stretches.
             ApothecaryArt.image("label-holder")
                 .resizable(capInsets: EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12), resizingMode: .stretch) // ds-allow: the art's slice, not spacing
+                .auditsDecoration("apothecary.labelHolder")
         }
         .overlay(alignment: .top) {
             if let sectionTab {
@@ -82,6 +78,7 @@ private struct SectionTab: View {
             .background {
                 ApothecaryArt.image("section-tab")
                     .resizable(capInsets: EdgeInsets(top: 0, leading: 11, bottom: 0, trailing: 11), resizingMode: .stretch) // ds-allow: the art's slice
+                    .auditsDecoration("apothecary.sectionTab")
             }
             .dynamicTypeSize(...DynamicTypeSize.large)
             .accessibilityHidden(true)
@@ -136,78 +133,5 @@ struct TitleSprig: View {
                 .frame(width: 47, height: 37) // ds-allow: the engraving's painted size
                 .accessibilityHidden(true)
         }
-    }
-}
-
-// MARK: - Sheets and navigation titles
-
-extension View {
-    /// A sheet's ground: the theme's base surface behind everything the sheet shows, its navigation bar included. A
-    /// sheet has a window of its own whose ground UIKit draws (white, or grey at night), and that ground showed through
-    /// the bar above a page's `paneBackground`. Under the System theme nothing changes.
-    func sheetGround() -> some View {
-        modifier(SheetGround())
-    }
-}
-
-private struct SheetGround: ViewModifier {
-    @Environment(\.atelierTheme) private var theme
-
-    func body(content: Content) -> some View {
-        if theme.paintsContainers {
-            content
-                .paneBackground()
-                .presentationBackground { Rectangle().fill(.surfaceBase) }
-        } else {
-            content
-        }
-    }
-}
-
-/// The system navigation bars' titles in the theme's display family (Iowan Old Style under the Apothecary), large and
-/// inline alike: SwiftUI's `.navigationTitle` draws them in the system font whatever the theme says. Set through
-/// UIKit's appearance proxy, so it applies to bars created after the call; `ShotTrackerApp` calls it at launch and when
-/// the theme changes, then `refreshVisibleBars()` restyles the bars already on screen.
-@MainActor
-enum NavigationTitleStyle {
-    static func apply(_ theme: AtelierTheme.Theme) {
-        let proxy = UINavigationBar.appearance()
-        guard let family = theme.typography.family?.display else {
-            proxy.largeTitleTextAttributes = nil
-            proxy.titleTextAttributes = nil
-            return
-        }
-        proxy.largeTitleTextAttributes = [.font: font(family: family, style: .largeTitle, size: 34)]
-        proxy.titleTextAttributes = [.font: font(family: family, style: .headline, size: 17)]
-    }
-
-    /// Bars already on screen don't read the proxy again: copy its attributes onto them.
-    static func refreshVisibleBars() {
-        let proxy = UINavigationBar.appearance()
-        for scene in UIApplication.shared.connectedScenes {
-            guard let windowScene = scene as? UIWindowScene else { continue }
-            for window in windowScene.windows {
-                for bar in navigationBars(in: window) {
-                    bar.largeTitleTextAttributes = proxy.largeTitleTextAttributes
-                    bar.titleTextAttributes = proxy.titleTextAttributes
-                    bar.setNeedsLayout()
-                }
-            }
-        }
-    }
-
-    private static func navigationBars(in view: UIView) -> [UINavigationBar] {
-        if let bar = view as? UINavigationBar { return [bar] }
-        return view.subviews.flatMap(navigationBars(in:))
-    }
-
-    /// The family's bold face at the text style's size, scaled with Dynamic Type; the system font if the family is
-    /// missing.
-    private static func font(family: String, style: UIFont.TextStyle, size: CGFloat) -> UIFont {
-        let descriptor = UIFontDescriptor(fontAttributes: [.family: family])
-            .withSymbolicTraits(.traitBold) ?? UIFontDescriptor(fontAttributes: [.family: family])
-        let base = UIFont(descriptor: descriptor, size: size)
-        let resolved = base.familyName == family ? base : UIFont.systemFont(ofSize: size, weight: .bold)
-        return UIFontMetrics(forTextStyle: style).scaledFont(for: resolved)
     }
 }

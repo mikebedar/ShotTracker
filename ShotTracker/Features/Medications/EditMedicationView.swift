@@ -1,3 +1,4 @@
+import Atelier
 import PhotosUI
 import SwiftData
 import SwiftUI
@@ -620,7 +621,7 @@ struct EditMedicationView: View {
                     )
                 }
             }
-            .sheetGround()
+            .sheetBackground()
             .presentationDetents([.large])
         }
     }

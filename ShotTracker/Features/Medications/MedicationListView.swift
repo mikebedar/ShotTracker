@@ -78,7 +78,7 @@ struct MedicationListView: View {
             .sheet(isPresented: $isPresentingAddMedication) {
                 // The guided flow; its first screen and review offer the full form.
                 AddMedicationWizard()
-                    .sheetGround()
+                    .sheetBackground()
             }
         }
     }
