@@ -90,6 +90,10 @@ struct AccessibilityFitTests {
                                                  forecastText: "Runs out Jul 28 (~12 days)", onRemindMe: {}))
         failures += check("EmptyStateBanner", EmptyStateBanner(title: "You're all caught up", systemImage: "checkmark.circle.fill",
                                                                subtitle: "Every dose scheduled for today is handled."))
+        // Under the Apothecary it sits in the brass holder, which must give way at AX sizes (`.auditsDecoration`).
+        failures += check("EmptyStateBanner accent", EmptyStateBanner(title: "Nothing scheduled today", systemImage: "sparkles",
+                                                                      subtitle: "Enjoy your day — upcoming doses are below.",
+                                                                      tone: .accent))
         #expect(failures.isEmpty, "\(failures.joined(separator: "\n"))")
     }
 
