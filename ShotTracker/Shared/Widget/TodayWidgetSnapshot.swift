@@ -160,8 +160,16 @@ struct WidgetDoseItem: Codable, Identifiable {
     /// The zone a slot that follows the device was planned on ("Europe/Paris"); nil = the
     /// home zone. Optional for older snapshots.
     var clockTimeZoneIdentifier: String? = nil
+    /// The medication's painted vessel (`MedicationVessel.rawValue`: "bottle", "pen", …) for the Apothecary widget.
+    /// Optional for older snapshots (nil = the kind's symbol on its hue).
+    var vesselRaw: String? = nil
 
     var id: String { occurrenceKey }
+
+    /// The vessel's image in the Apothecary art ("pen-cobalt"), nil for a snapshot without one.
+    var vesselImageName: String? {
+        vesselRaw.map { "\($0)-\(ShotTrackerTheme.vesselColour(hue: avatarHue))" }
+    }
 
     /// The medication, or the dose itself for a snapshot from before `medicationID`.
     var medicationKey: String { medicationID ?? occurrenceKey }

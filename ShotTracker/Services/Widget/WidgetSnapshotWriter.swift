@@ -120,7 +120,8 @@ enum WidgetSnapshotWriter {
             snoozeOffsetMinutes: dose.snoozeOffset > 0 ? dose.snoozeOffset : nil,
             homeTimeZoneIdentifier: dose.homeTimeZone?.identifier,
             slotTitle: dose.isFlexibleWindow ? dose.slotTitle : nil,
-            clockTimeZoneIdentifier: dose.clockTimeZoneIdentifier
+            clockTimeZoneIdentifier: dose.clockTimeZoneIdentifier,
+            vesselRaw: medication?.vessel.rawValue
         )
     }
 }

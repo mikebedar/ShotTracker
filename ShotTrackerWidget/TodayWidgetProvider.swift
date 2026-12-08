@@ -59,13 +59,14 @@ extension TodayWidgetSnapshot {
     /// A representative sample for the widget gallery / placeholder.
     static var placeholder: TodayWidgetSnapshot {
         let now = Date()
-        func item(_ key: String, _ name: String, _ hue: Double, start: TimeInterval, end: TimeInterval, flexible: Bool) -> WidgetDoseItem {
+        func item(_ key: String, _ name: String, _ hue: Double, start: TimeInterval, end: TimeInterval, flexible: Bool,
+                  vessel: String = "bottle", symbol: String = "pills.fill") -> WidgetDoseItem {
             WidgetDoseItem(
-                occurrenceKey: key, medicationID: name, displayName: name, kindSymbol: "pills.fill",
+                occurrenceKey: key, medicationID: name, displayName: name, kindSymbol: symbol,
                 avatarHue: hue, takeWithFood: false, timingLabel: "Morning",
                 scheduledAt: now.addingTimeInterval(start), windowEnd: now.addingTimeInterval(end),
                 isFlexibleWindow: flexible, snoozedUntil: nil, isTaken: false, isSkipped: false,
-                storedStatus: WidgetDoseStatus.upcoming.rawValue
+                storedStatus: WidgetDoseStatus.upcoming.rawValue, vesselRaw: vessel
             )
         }
         return TodayWidgetSnapshot(
@@ -73,10 +74,11 @@ extension TodayWidgetSnapshot {
             showMedicationNames: true,
             items: [
                 item("a", "Metformin", 210, start: -7200, end: -3600, flexible: true),
-                item("b", "Lisinopril", 20, start: 3600, end: 10800, flexible: true),
-                item("c", "Vitamin D", 90, start: 21600, end: 25200, flexible: false),
+                item("b", "Lisinopril", 20, start: 3600, end: 10800, flexible: true, vessel: "tablets"),
+                item("c", "Vitamin D", 90, start: 21600, end: 25200, flexible: false, vessel: "capsules"),
                 item("d", "Metformin", 210, start: 86_400, end: 93_600, flexible: true),
-                item("e", "Weekly Shot", 280, start: 4 * 86_400, end: 4 * 86_400 + 3600, flexible: false),
+                item("e", "Weekly Shot", 280, start: 4 * 86_400, end: 4 * 86_400 + 3600, flexible: false,
+                     vessel: "pen", symbol: "syringe.fill"),
             ]
         )
     }

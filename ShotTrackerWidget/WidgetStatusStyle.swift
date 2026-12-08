@@ -5,10 +5,6 @@ import SwiftUI
 /// app's `DoseStatus.tone` mapping) in the person's theme, which the app hands over through the App Group; the widget
 /// links only the `AtelierTheme` product (never `Atelier`). Symbols mirror `DoseStatus.symbolName`.
 enum WidgetStatusStyle {
-    static func color(_ status: WidgetDoseStatus) -> ThemeColor {
-        .tone(status.tone)
-    }
-
     static func symbol(_ status: WidgetDoseStatus) -> String {
         switch status {
         case .overdue: "exclamationmark.triangle.fill"

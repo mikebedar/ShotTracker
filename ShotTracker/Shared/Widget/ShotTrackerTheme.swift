@@ -107,6 +107,17 @@ nonisolated enum ShotTrackerTheme {
     /// What the theme picker offers: the Apothecary first, ShotTracker's original theme, then Atelier's.
     static let themes: [AtelierTheme.Theme] = [apothecary, theme] + AtelierTheme.Theme.builtIn
 
+    /// The glass colour of a medication's painted vessel under the Apothecary, from `Medication.avatarHue` in four
+    /// quarters of the wheel (amber, green, cobalt, plum), so it keeps its colour in the app and on the widget.
+    static func vesselColour(hue: Double) -> String {
+        switch hue.truncatingRemainder(dividingBy: 360) {
+        case ..<90: "amber"
+        case ..<180: "green"
+        case ..<270: "cobalt"
+        default: "plum"
+        }
+    }
+
     /// A fresh install (and anyone who never picked a theme): the Apothecary, everything else following the system.
     static let defaults = ThemePreferences(themeID: apothecaryID)
 

@@ -33,12 +33,7 @@ struct VesselImage: View {
     }
 
     static func colour(hue: Double) -> String {
-        switch hue.truncatingRemainder(dividingBy: 360) {
-        case ..<90: "amber"
-        case ..<180: "green"
-        case ..<270: "cobalt"
-        default: "plum"
-        }
+        ShotTrackerTheme.vesselColour(hue: hue)
     }
 }
 
