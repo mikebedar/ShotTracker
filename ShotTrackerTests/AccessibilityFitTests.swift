@@ -103,6 +103,13 @@ struct AccessibilityFitTests {
         #expect(failures.isEmpty, "\(failures.joined(separator: "\n"))")
     }
 
+    /// "Looks like" with its colour row (drawn under the Apothecary; both rows scroll sideways).
+    @Test func vesselPickerFits() {
+        let picker = VesselPicker(kind: .oral, selection: .constant(.tablets), glass: .constant(.ruby), hue: 40)
+        let failures = check("VesselPicker", picker)
+        #expect(failures.isEmpty, "\(failures.joined(separator: "\n"))")
+    }
+
     @Test func refillSheetFits() {
         let sheet = RefillSheet(defaultQuantity: 90, unitLabel: "tablets", containerNoun: "bottle") { _ in }
         let failures = check("RefillSheet", sheet)

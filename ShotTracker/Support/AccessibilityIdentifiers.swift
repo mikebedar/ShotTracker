@@ -43,6 +43,8 @@ enum AccessibilityID {
 
     /// A "Looks like" tile (`VesselPicker`): `vessel.tablets`.
     static func vesselOption(_ vessel: String) -> String { "vessel.\(vessel)" }
+    /// A "Colour" swatch (`VesselPicker`): `vesselGlass.ruby`.
+    static func vesselGlassOption(_ glass: String) -> String { "vesselGlass.\(glass)" }
 
     static func medicationRow(_ id: UUID) -> String {
         "row.medication.\(id.uuidString)"

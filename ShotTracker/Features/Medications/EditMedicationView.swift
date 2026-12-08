@@ -12,6 +12,11 @@ struct MedicationDraft {
     var kind: MedicationKind = .oral
     /// The picked artwork; nil = the kind's default (and it follows the kind).
     var vessel: MedicationVessel?
+    /// The picked colour; nil = from `previewHue`.
+    var vesselGlass: VesselGlass?
+    /// The hue the artwork is previewed in until a colour is picked: the medication's own, or for a new one a random
+    /// hue whose colour is stored on save (a new one used to preview in plum and come out in its id's colour).
+    var previewHue = Double.random(in: 0..<360)
     var takeWithFood = false
     var timeSensitiveOverride: Bool? = nil
     var selectedStrengthAndForm: String?
@@ -69,6 +74,8 @@ struct MedicationDraft {
         imageData = medication.imageData
         kind = medication.kind
         vessel = medication.vesselRaw.flatMap(MedicationVessel.init(rawValue:))
+        vesselGlass = medication.vesselGlassRaw.flatMap(VesselGlass.init(rawValue:))
+        previewHue = medication.avatarHue
         takeWithFood = medication.takeWithFood
         timeSensitiveOverride = medication.timeSensitiveNotifications
         selectedStrengthAndForm = medication.selectedStrengthAndForm
@@ -675,7 +682,7 @@ struct EditMedicationView: View {
 
             Toggle("Take with food", isOn: $draft.takeWithFood)
 
-            VesselPicker(kind: draft.kind, selection: $draft.vessel, hue: medication?.avatarHue ?? 300)
+            VesselPicker(kind: draft.kind, selection: $draft.vessel, glass: $draft.vesselGlass, hue: draft.previewHue)
 
             if let validationMessage {
                 Text(validationMessage)

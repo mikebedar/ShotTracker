@@ -163,12 +163,14 @@ struct WidgetDoseItem: Codable, Identifiable {
     /// The medication's painted vessel (`MedicationVessel.rawValue`: "bottle", "pen", …) for the Apothecary widget.
     /// Optional for older snapshots (nil = the kind's symbol on its hue).
     var vesselRaw: String? = nil
+    /// The vessel's colour as picked (`VesselGlass.rawValue`); nil = from `avatarHue`, as for older snapshots.
+    var vesselGlassRaw: String? = nil
 
     var id: String { occurrenceKey }
 
     /// The vessel's image in the Apothecary art ("pen-cobalt"), nil for a snapshot without one.
     var vesselImageName: String? {
-        vesselRaw.map { "\($0)-\(ShotTrackerTheme.vesselColour(hue: avatarHue))" }
+        vesselRaw.map { "\($0)-\(VesselGlass.resolved(vesselGlassRaw, vessel: $0, hue: avatarHue).rawValue)" }
     }
 
     /// The medication, or the dose itself for a snapshot from before `medicationID`.

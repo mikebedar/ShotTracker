@@ -64,8 +64,8 @@ enum MedicationVessel: String, Codable, CaseIterable, Identifiable {
         choices(for: kind)[0]
     }
 
-    /// Tablets and capsules come in white as well as the four glass colours.
-    var hasWhite: Bool { self == .tablets || self == .capsules }
+    /// The colours this vessel is painted in (white only for tablets and capsules).
+    var glassChoices: [VesselGlass] { VesselGlass.allCases.filter { $0.isPainted(forVessel: rawValue) } }
 }
 
 enum DoseActionType: String, Codable, CaseIterable, Identifiable {
@@ -627,6 +627,8 @@ final class Medication {
     var showOnWidget: Bool?
     /// The vessel drawn for this medication when it has no photo (`MedicationVessel`); nil = by kind.
     var vesselRaw: String?
+    /// The vessel's colour as picked (`VesselGlass`); nil = from `avatarHue`.
+    var vesselGlassRaw: String?
 
     @Relationship(deleteRule: .cascade, inverse: \MedicationRegimen.medication)
     var regimens: [MedicationRegimen]
@@ -708,6 +710,11 @@ final class Medication {
     var vessel: MedicationVessel {
         get { vesselRaw.flatMap(MedicationVessel.init(rawValue:)) ?? .defaultFor(kind: kind) }
         set { vesselRaw = newValue.rawValue }
+    }
+
+    /// The colour its vessel is drawn in: the one picked (when painted for the vessel), else from `avatarHue`.
+    var vesselGlass: VesselGlass {
+        VesselGlass.resolved(vesselGlassRaw, vessel: vessel.rawValue, hue: avatarHue)
     }
 
     var isShownOnWidget: Bool {

@@ -30,7 +30,7 @@ struct MedicationArtworkView: View {
 
     var body: some View {
         if medication.imageData == nil, ApothecaryArt.isActive(theme) {
-            VesselImage(vessel: medication.vessel, hue: medication.avatarHue)
+            VesselImage(vessel: medication.vessel, glass: medication.vesselGlass)
                 .frame(width: side, height: side)
                 .dynamicTypeSize(...DynamicTypeSize.artworkScaleCap)
                 .accessibilityHidden(true)

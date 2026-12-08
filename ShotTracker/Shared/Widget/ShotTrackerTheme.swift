@@ -107,17 +107,6 @@ nonisolated enum ShotTrackerTheme {
     /// What the theme picker offers: the Apothecary first, ShotTracker's original theme, then Atelier's.
     static let themes: [AtelierTheme.Theme] = [apothecary, theme] + AtelierTheme.Theme.builtIn
 
-    /// The glass colour of a medication's painted vessel under the Apothecary, from `Medication.avatarHue` in four
-    /// quarters of the wheel (amber, green, cobalt, plum), so it keeps its colour in the app and on the widget.
-    static func vesselColour(hue: Double) -> String {
-        switch hue.truncatingRemainder(dividingBy: 360) {
-        case ..<90: "amber"
-        case ..<180: "green"
-        case ..<270: "cobalt"
-        default: "plum"
-        }
-    }
-
     /// A fresh install (and anyone who never picked a theme): the Apothecary, everything else following the system.
     static let defaults = ThemePreferences(themeID: apothecaryID)
 
@@ -150,5 +139,50 @@ extension WidgetDoseStatus {
         case .skipped: .neutral
         case .snoozed: .snoozed
         }
+    }
+}
+
+/// The colour a medication's painted vessel is drawn in under the Apothecary (decided 2026-12-08, "can we add color
+/// variations?"). Amber, green, cobalt and plum were painted; ruby, teal, rose and smoke are the cobalt paintings
+/// recoloured in its blues only (`Art/Apothecary/v1/glass/recolour.swift`); white is painted for tablets and capsules
+/// only. Images are "<vessel>-<glass>" in the app's and the widget's catalogs: change both together.
+enum VesselGlass: String, Codable, CaseIterable, Identifiable {
+    case amber, green, cobalt, plum, ruby, teal, rose, smoke, white
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .amber: String(localized: "Amber", comment: "Medication artwork colour")
+        case .green: String(localized: "Green", comment: "Medication artwork colour")
+        case .cobalt: String(localized: "Cobalt", comment: "Medication artwork colour")
+        case .plum: String(localized: "Plum", comment: "Medication artwork colour")
+        case .ruby: String(localized: "Ruby", comment: "Medication artwork colour")
+        case .teal: String(localized: "Teal", comment: "Medication artwork colour")
+        case .rose: String(localized: "Rose", comment: "Medication artwork colour")
+        case .smoke: String(localized: "Clear", comment: "Medication artwork colour: clear grey glass")
+        case .white: String(localized: "White", comment: "Medication artwork colour: white tablets or capsules")
+        }
+    }
+
+    /// The colour a medication has until someone picks one: `Medication.avatarHue` in four quarters of the wheel, so
+    /// it keeps its colour in the app and on the widget (and every medication from before the choice keeps its own).
+    static func automatic(hue: Double) -> VesselGlass {
+        switch hue.truncatingRemainder(dividingBy: 360) {
+        case ..<90: .amber
+        case ..<180: .green
+        case ..<270: .cobalt
+        default: .plum
+        }
+    }
+
+    /// Whether this colour is painted for a vessel (`MedicationVessel.rawValue`): white only for tablets and capsules.
+    func isPainted(forVessel vessel: String) -> Bool {
+        self != .white || vessel == "tablets" || vessel == "capsules"
+    }
+
+    /// The colour to draw: the one picked when it is painted for the vessel, else the automatic one.
+    static func resolved(_ raw: String?, vessel: String, hue: Double) -> VesselGlass {
+        raw.flatMap(VesselGlass.init(rawValue:)).flatMap { $0.isPainted(forVessel: vessel) ? $0 : nil } ?? automatic(hue: hue)
     }
 }

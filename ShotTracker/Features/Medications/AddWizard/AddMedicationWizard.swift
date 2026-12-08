@@ -357,7 +357,8 @@ struct AddMedicationWizard: View {
                 Toggle(String(localized: "Take with food", comment: "Add wizard"), isOn: Binding(get: { plan.draft.takeWithFood }, set: { plan.setTakeWithFood($0) }))
             }
 
-            VesselPicker(kind: plan.draft.kind, selection: Binding(get: { plan.draft.vessel }, set: { plan.setVessel($0) }))
+            VesselPicker(kind: plan.draft.kind, selection: Binding(get: { plan.draft.vessel }, set: { plan.setVessel($0) }),
+                         glass: Binding(get: { plan.draft.vesselGlass }, set: { plan.setVesselGlass($0) }), hue: plan.draft.previewHue)
         }
     }
 

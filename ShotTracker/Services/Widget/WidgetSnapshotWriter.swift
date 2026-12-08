@@ -121,7 +121,8 @@ enum WidgetSnapshotWriter {
             homeTimeZoneIdentifier: dose.homeTimeZone?.identifier,
             slotTitle: dose.isFlexibleWindow ? dose.slotTitle : nil,
             clockTimeZoneIdentifier: dose.clockTimeZoneIdentifier,
-            vesselRaw: medication?.vessel.rawValue
+            vesselRaw: medication?.vessel.rawValue,
+            vesselGlassRaw: medication?.vesselGlassRaw
         )
     }
 }

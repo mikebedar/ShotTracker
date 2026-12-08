@@ -28,6 +28,10 @@ enum MedicationSaving {
         medication.takeWithFood = draft.takeWithFood
         // A vessel that belongs to another kind (a syringe on a pill switched to oral) falls back to the kind's default.
         medication.vesselRaw = draft.vessel.flatMap { MedicationVessel.choices(for: draft.kind).contains($0) ? $0.rawValue : nil }
+        // White is painted only for tablets and capsules: on another vessel it falls back to the automatic colour,
+        // which a new medication stores as previewed (its own hue isn't known until now).
+        let picked = draft.vesselGlass.flatMap { $0.isPainted(forVessel: medication.vessel.rawValue) ? $0 : nil }
+        medication.vesselGlassRaw = (picked ?? (isNew ? VesselGlass.automatic(hue: draft.previewHue) : nil))?.rawValue
         medication.timeSensitiveNotifications = draft.timeSensitiveOverride
         medication.selectedStrengthAndForm = draft.selectedStrengthAndForm
         medication.drugLabelInfo = draft.drugLabelInfo

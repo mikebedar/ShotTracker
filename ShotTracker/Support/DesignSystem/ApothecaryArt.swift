@@ -20,20 +20,15 @@ enum ApothecaryArt {
 
 // MARK: - Vessels
 
-/// One of the painted vessels in the medication's glass colour. The colour comes from `Medication.avatarHue`, in four
-/// quarters of the wheel (amber, green, cobalt, plum), so a medication keeps its colour across launches and themes.
+/// One of the painted vessels in a glass colour (`Medication.vesselGlass`: the one picked, else from its hue).
 struct VesselImage: View {
     let vessel: MedicationVessel
-    let hue: Double
+    let glass: VesselGlass
 
     var body: some View {
-        ApothecaryArt.image("\(vessel.rawValue)-\(Self.colour(hue: hue))")
+        ApothecaryArt.image("\(vessel.rawValue)-\((glass.isPainted(forVessel: vessel.rawValue) ? glass : .cobalt).rawValue)")
             .resizable()
             .scaledToFit()
-    }
-
-    static func colour(hue: Double) -> String {
-        ShotTrackerTheme.vesselColour(hue: hue)
     }
 }
 

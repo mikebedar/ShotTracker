@@ -251,6 +251,11 @@ struct AddMedicationPlan {
         draft.vessel = vessel
     }
 
+    /// The artwork's colour; nil = from the new medication's hue.
+    mutating func setVesselGlass(_ glass: VesselGlass?) {
+        draft.vesselGlass = glass
+    }
+
     mutating func setTakeWithFood(_ value: Bool) {
         draft.takeWithFood = value && draft.kind == .oral
     }
