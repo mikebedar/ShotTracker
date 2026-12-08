@@ -18,7 +18,7 @@ struct MedicationListView: View {
             List {
                 if medications.isEmpty {
                     ContentUnavailableView {
-                        Label("Welcome to ShotTracker", systemImage: "pills.circle.fill")
+                        Label("Welcome to Scruple", systemImage: "pills.circle.fill")
                     } description: {
                         Text("Track your medications, get reminders when doses are due, and keep a history you can share with your doctor.")
                     } actions: {

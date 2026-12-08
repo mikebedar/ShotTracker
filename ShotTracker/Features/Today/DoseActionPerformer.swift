@@ -20,7 +20,7 @@ struct DoseActionPerformer {
     struct NotRecorded: LocalizedError {
         let name: String
         var errorDescription: String? { "Couldn't update \(name)." }
-        var recoverySuggestion: String? { "Try again. If it keeps happening, restart ShotTracker." }
+        var recoverySuggestion: String? { "Try again. If it keeps happening, restart Scruple." }
     }
 
     /// Performs `action` and returns the haptic for it (nil when nothing happened).

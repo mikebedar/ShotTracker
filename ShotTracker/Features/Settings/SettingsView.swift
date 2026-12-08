@@ -159,7 +159,7 @@ struct SettingsView: View {
                 .foregroundStyle(Theme.Color.statusTaken)
         case .denied:
             VStack(alignment: .leading, spacing: Theme.Spacing.s2) {
-                Label("Notifications are turned off for ShotTracker", systemImage: "bell.slash.fill")
+                Label("Notifications are turned off for Scruple", systemImage: "bell.slash.fill")
                     .foregroundStyle(Theme.Color.statusOverdue)
                 Text("Reminders can't arrive until you allow them in the Settings app.")
                     .textRole(.doseDetail.colored(.secondary))

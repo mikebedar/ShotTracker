@@ -17,9 +17,9 @@ nonisolated enum ShotTrackerTheme {
     static let brand = ColorValue(hex: "#6D5398")
 
     static let theme: AtelierTheme.Theme = {
-        let generated = AtelierTheme.Theme.generated(from: brand, name: "ShotTracker", id: id)
+        let generated = AtelierTheme.Theme.generated(from: brand, name: "Classic", id: id)
         let warm = generated.with {
-            $0.summary = "ShotTracker's purple on warm neutrals, rounded titles."
+            $0.summary = "The original purple on warm neutrals, rounded titles."
             $0.typography.displayDesign = .rounded
             $0.radii.card = 20
             $0.radii.control = 13

@@ -13,7 +13,7 @@ private struct HistoryCSVDocument: Transferable {
         DataRepresentation(exportedContentType: .commaSeparatedText) { document in
             Data(document.csv.utf8)
         }
-        .suggestedFileName("ShotTracker-History.csv")
+        .suggestedFileName("Scruple-History.csv")
     }
 }
 

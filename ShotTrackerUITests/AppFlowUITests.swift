@@ -184,7 +184,7 @@ final class AppFlowUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
         let permission = app.buttons["Allow Notifications"].exists
             || app.staticTexts["Notifications are allowed"].exists
-            || app.staticTexts["Notifications are turned off for ShotTracker"].exists
+            || app.staticTexts["Notifications are turned off for Scruple"].exists
         XCTAssertTrue(permission, "Settings should say whether reminders can arrive")
         XCTAssertFalse(app.switches["Enable iCloud Sync"].exists)
     }
